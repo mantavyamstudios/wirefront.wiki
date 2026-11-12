@@ -1,0 +1,29 @@
+# Wirefront
+
+**Production-ready UI screens, ready to wire.** Wirefront ships fully built, backend-agnostic SaaS screens. A builder installs a screen with the shadcn CLI, passes it data and callbacks from their own stack (REST, tRPC, server actions, Supabase, anything), and spends their time on the backend, not the UI.
+
+By [Mantavyam Studios](https://mantavyam.com) · Licensed [AGPL-3.0](https://github.com/mantavyamstudios/wirefront/blob/main/LICENSE)
+
+## Where we are
+
+| | |
+|---|---|
+| Screens in the showcase | 200 across 23 categories |
+| Screens that are **ready to wire** | 0 / 200 |
+| Current phase | [Phase 0: Foundation](Roadmap#phase-0-foundation) |
+| UI kit | coss ui, moving to shadcn/ui (Base UI) |
+| Registry | Generated, not yet installable everywhere (see [Baseline Audit](Baseline-Audit)) |
+
+## Pages
+
+- **[Roadmap](Roadmap)**: every phase and task, with live checkboxes.
+- **[Screen Status](Screen-Status)**: per-category progress towards "ready to wire".
+- **[Screen Contract](Screen-Contract)**: the spec every screen must meet to count as ready to wire.
+- **[Decisions](Decisions)**: the decision log (licence, kit, CLA, registry).
+- **[Baseline Audit](Baseline-Audit)**: the 2026-11-12 audit this roadmap is built from.
+- **[Distribution](Distribution)**: hosting, the `@wirefront` registry namespace and the shadcn registry directory.
+- **[Contributing](Contributing)**: how to contribute, and the CLA.
+
+## What "ready to wire" means
+
+A screen is ready to wire when a builder can install it and connect it to a real backend **without editing the screen's UI code**. In short: typed props for all data, Promise-returning callbacks for every action, every state (loading, empty, error, forbidden) built in, zod schemas they can reuse on the server, and no framework lock-in. The full checklist is in [Screen Contract](Screen-Contract#definition-of-done).

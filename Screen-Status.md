@@ -1,0 +1,32 @@
+# Screen Status
+
+Progress towards **ready to wire**, per category. A screen counts once it meets the [definition of done](Screen-Contract#definition-of-done).
+
+| Category | Screens | Ready to wire | In Phase 5 core set |
+|---|---:|---:|---:|
+| Layouts | 15 | 0 | 3 |
+| Forms | 4 | 0 | 1 |
+| Auth & Onboarding | 19 | 0 | 9 |
+| Dashboards | 12 | 0 | 2 |
+| Tables | 10 | 0 | 5 |
+| Filters | 4 | 0 | 0 |
+| Empty states | 10 | 0 | 1 |
+| Settings | 20 | 0 | 7 |
+| Cards | 10 | 0 | 0 |
+| Modals | 10 | 0 | 3 |
+| Charts | 9 | 0 | 0 |
+| Timelines | 12 | 0 | 0 |
+| Calendars | 10 | 0 | 0 |
+| Profile | 11 | 0 | 0 |
+| Toasts & banners | 6 | 0 | 0 |
+| Pricing | 6 | 0 | 1 |
+| Tours & coachmarks | 6 | 0 | 0 |
+| Threads & comments | 6 | 0 | 0 |
+| AI & Agents | 5 | 0 | 0 |
+| Dev tools | 3 | 0 | 0 |
+| Apps | 7 | 0 | 0 |
+| Personal | 3 | 0 | 0 |
+| Commerce | 2 | 0 | 0 |
+| **Total** | **200** | **0** | **32** |
+
+The core-set column counts the Phase 5 screens, which include the 3 pilot screens.
