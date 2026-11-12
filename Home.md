@@ -16,7 +16,8 @@ By [Mantavyam Studios](https://mantavyam.com) · Licensed [AGPL-3.0](https://git
 
 ## Pages
 
-- **[Roadmap](Roadmap)**: every phase and task, with live checkboxes.
+- **[Roadmap](Roadmap)**: every phase and task, each linked to its GitHub issue.
+- **[Project board](https://github.com/orgs/mantavyamstudios/projects/1)**: the same 85 tasks as a board, with Status, Phase and Priority.
 - **[Screen Status](Screen-Status)**: per-category progress towards "ready to wire".
 - **[Screen Contract](Screen-Contract)**: the spec every screen must meet to count as ready to wire.
 - **[Decisions](Decisions)**: the decision log (licence, kit, CLA, registry).

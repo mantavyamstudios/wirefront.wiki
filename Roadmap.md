@@ -1,6 +1,6 @@
 # Roadmap
 
-Phases run in order: each one unblocks the next. Tasks are checked off here as they land on `main`, with the commit linked.
+Phases run in order: each one unblocks the next. Every task below is a GitHub issue, grouped into one milestone per phase and tracked on the [Wirefront Roadmap project](https://github.com/orgs/mantavyamstudios/projects/1). Closing an issue's pull request ticks it there; this page is ticked to match.
 
 Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a decision
 
@@ -20,95 +20,120 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 
 ## Phase 0: Foundation
 
-- [x] Confirm devl.dev provenance: Sean Brydon confirmed all earlier devl.dev work is MIT ([Decisions](Decisions#d-002-devldev-provenance-is-mit))
-- [x] Keep Wirefront AGPL-3.0 ([Decisions](Decisions#d-001-wirefront-stays-agpl-30))
-- [x] Contributor License Agreement + CLA check on pull requests ([Decisions](Decisions#d-003-cla-for-contributors))
-- [x] Publish this roadmap to the GitHub Wiki
-- [ ] SPDX licence header in every source file, and in every file the registry installs
-- [ ] Rename packages: `scratchpad` → `wirefront`, `@orbit/www` → `@wirefront/www`, `@orbit/ui` → `@wirefront/ui`
-- [ ] Linter (Biome or ESLint + jsx-a11y) with a `lint` script
-- [ ] GitHub Actions CI: typecheck, lint, build, responsive audit
-- [ ] `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue and PR templates
-- [ ] Write the [Screen Contract](Screen-Contract) into the repo as the source of truth
-- 🔒 Decide the form library: Base UI `Form` (no extra dependency) or React Hook Form ([Decisions](Decisions#open-decisions))
+- [x] Confirm devl.dev provenance: Sean Brydon confirmed all earlier devl.dev work is MIT ([Decisions](Decisions#d-002-devldev-provenance-is-mit)) · [#1](https://github.com/mantavyamstudios/wirefront/issues/1)
+- [x] Keep Wirefront AGPL-3.0 ([Decisions](Decisions#d-001-wirefront-stays-agpl-30)) · [#2](https://github.com/mantavyamstudios/wirefront/issues/2)
+- [x] Contributor License Agreement + CLA check on pull requests ([Decisions](Decisions#d-003-cla-for-contributors)) · [#3](https://github.com/mantavyamstudios/wirefront/issues/3)
+- [x] Publish this roadmap to the GitHub Wiki · [#4](https://github.com/mantavyamstudios/wirefront/issues/4)
+- [ ] SPDX licence header in every source file, and in every file the registry installs · [#5](https://github.com/mantavyamstudios/wirefront/issues/5)
+- [ ] Rename packages: `scratchpad` → `wirefront`, `@orbit/www` → `@wirefront/www`, `@orbit/ui` → `@wirefront/ui` · [#6](https://github.com/mantavyamstudios/wirefront/issues/6)
+- [ ] Linter (Biome or ESLint + jsx-a11y) with a `lint` script · [#7](https://github.com/mantavyamstudios/wirefront/issues/7)
+- [ ] GitHub Actions CI: typecheck, lint, build, responsive audit · [#8](https://github.com/mantavyamstudios/wirefront/issues/8)
+- [ ] `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue and PR templates · [#9](https://github.com/mantavyamstudios/wirefront/issues/9)
+- [ ] Write the [Screen Contract](Screen-Contract) into the repo as the source of truth · [#10](https://github.com/mantavyamstudios/wirefront/issues/10)
+- 🔒 Decide the form library: Base UI `Form` (no extra dependency) or React Hook Form ([Decisions](Decisions#open-decisions)) · [#11](https://github.com/mantavyamstudios/wirefront/issues/11)
 
 ## Phase 1: Kit swap (coss ui → shadcn/ui Base UI)
 
 Done before the screen refactor, so the 200 screen files are only rewritten once.
 
-- [ ] Set up shadcn/ui with the Base UI base (`base-nova` style) in `packages/ui`
-- [ ] Map every coss component to its shadcn equivalent (table in [Decisions](Decisions#d-004-replace-coss-ui-with-shadcnui-base-ui))
-- [ ] Rebuild the components shadcn doesn't have as Wirefront registry items: `segmented-control`, `frame`, `group`, `meter`, `toolbar`, `fieldset`, `checkbox-group`, `number-field`, `auth-split-layout`
-- [ ] Port the theme tokens (palettes, brand, chart, sidebar, code) to the shadcn token names
-- [ ] Migrate all 200 screens to the new imports; responsive audit and typecheck stay green
-- [ ] Remove coss ui, and its entry from `NOTICE.md`
+- [ ] Set up shadcn/ui with the Base UI base (`base-nova` style) in `packages/ui` · [#12](https://github.com/mantavyamstudios/wirefront/issues/12)
+- [ ] Map every coss component to its shadcn equivalent (table in [Decisions](Decisions#d-004-replace-coss-ui-with-shadcnui-base-ui)) · [#13](https://github.com/mantavyamstudios/wirefront/issues/13)
+- [ ] Rebuild the components shadcn doesn't have as Wirefront registry items: `segmented-control`, `frame`, `group`, `meter`, `toolbar`, `fieldset`, `checkbox-group`, `number-field`, `auth-split-layout` · [#14](https://github.com/mantavyamstudios/wirefront/issues/14)
+- [ ] Port the theme tokens (palettes, brand, chart, sidebar, code) to the shadcn token names · [#15](https://github.com/mantavyamstudios/wirefront/issues/15)
+- [ ] Migrate all 200 screens to the new imports; responsive audit and typecheck stay green · [#16](https://github.com/mantavyamstudios/wirefront/issues/16)
+- [ ] Remove coss ui, and its entry from `NOTICE.md` · [#17](https://github.com/mantavyamstudios/wirefront/issues/17)
 
 ## Phase 2: A registry that installs
 
-- [ ] `"use client"` on every interactive item (0 of 130 stateful screens have it today, so Next.js App Router installs fail)
-- [ ] Ship `chart.tsx` with the 7 chart items and list `recharts` as a dependency
-- [ ] Ship or replace the PNG figures used by 5 empty-state screens
-- [ ] Stop shipping `_devl-frame.tsx` (showcase-only, it changes the consumer's `<html>`)
-- [ ] Root `registry.json` index, validated with `shadcn registry validate`
-- [ ] `registryDependencies` point at shadcn names, Wirefront-only primitives point at `@wirefront/*`
-- [ ] Theme tokens shipped through `cssVars` so screens look right in a fresh project
-- [ ] CI job: install every item into fresh Next.js, TanStack Start and Vite apps, then typecheck and build each
+- [ ] `"use client"` on every interactive item (0 of 130 stateful screens have it today, so Next.js App Router installs fail) · [#18](https://github.com/mantavyamstudios/wirefront/issues/18)
+- [ ] Ship `chart.tsx` with the 7 chart items and list `recharts` as a dependency · [#19](https://github.com/mantavyamstudios/wirefront/issues/19)
+- [ ] Ship or replace the PNG figures used by 5 empty-state screens · [#20](https://github.com/mantavyamstudios/wirefront/issues/20)
+- [ ] Stop shipping `_devl-frame.tsx` (showcase-only, it changes the consumer's `<html>`) · [#21](https://github.com/mantavyamstudios/wirefront/issues/21)
+- [ ] Root `registry.json` index, validated with `shadcn registry validate` · [#22](https://github.com/mantavyamstudios/wirefront/issues/22)
+- [ ] `registryDependencies` point at shadcn names, Wirefront-only primitives point at `@wirefront/*` · [#23](https://github.com/mantavyamstudios/wirefront/issues/23)
+- [ ] Theme tokens shipped through `cssVars` so screens look right in a fresh project · [#24](https://github.com/mantavyamstudios/wirefront/issues/24)
+- [ ] CI job: install every item into fresh Next.js, TanStack Start and Vite apps, then typecheck and build each · [#25](https://github.com/mantavyamstudios/wirefront/issues/25)
 
 ## Phase 3: Contract infrastructure
 
-- [ ] `WirefrontProvider`: `Link` adapter, toast, Intl formatters (locale, time zone, currency), messages, `can()` permissions
-- [ ] Shared types: `AsyncStatus`, `ListQuery` (page, sort, filters, search), `ServerErrors`, `ActionResult`
-- [ ] Form pattern: zod validation, `serverErrors` mapped to fields, pending and disabled states
-- [ ] List pattern: controlled server-side query, row selection, bulk actions, virtualisation for long lists
-- [ ] Mutation pattern: Promise callbacks, optimistic update with rollback, pending state per row
-- [ ] State switcher in the interaction panel: ready / loading / empty / error / forbidden
-- [ ] Generate MSW handlers from fixtures, and an OpenAPI spec from the zod schemas
-- [ ] Contract checker script: fails a screen whose `view.tsx` contains hard-coded data, `setTimeout` or framework imports
+- [ ] `WirefrontProvider`: `Link` adapter, toast, Intl formatters (locale, time zone, currency), messages, `can()` permissions · [#26](https://github.com/mantavyamstudios/wirefront/issues/26)
+- [ ] Shared types: `AsyncStatus`, `ListQuery` (page, sort, filters, search), `ServerErrors`, `ActionResult` · [#27](https://github.com/mantavyamstudios/wirefront/issues/27)
+- [ ] Form pattern: zod validation, `serverErrors` mapped to fields, pending and disabled states · [#28](https://github.com/mantavyamstudios/wirefront/issues/28)
+- [ ] List pattern: controlled server-side query, row selection, bulk actions, virtualisation for long lists · [#29](https://github.com/mantavyamstudios/wirefront/issues/29)
+- [ ] Mutation pattern: Promise callbacks, optimistic update with rollback, pending state per row · [#30](https://github.com/mantavyamstudios/wirefront/issues/30)
+- [ ] State switcher in the interaction panel: ready / loading / empty / error / forbidden · [#31](https://github.com/mantavyamstudios/wirefront/issues/31)
+- [ ] Generate MSW handlers from fixtures, and an OpenAPI spec from the zod schemas · [#32](https://github.com/mantavyamstudios/wirefront/issues/32)
+- [ ] Contract checker script: fails a screen whose `view.tsx` contains hard-coded data, `setTimeout` or framework imports · [#33](https://github.com/mantavyamstudios/wirefront/issues/33)
 
 ## Phase 4: Pilot (3 screens)
 
 Each covers one pattern. The contract is locked after review of these three.
 
-- [ ] `auth/sign-in`: form and auth adapter (password, OAuth list, magic link, passkey)
-- [ ] `tables/members`: list, server query, invite, role change, remove
-- [ ] `dashboards/metrics-overview`: read-only data, charts, date range
-- [ ] Wiring recipes for each: TanStack Query, a Next.js server action, plain `fetch`
-- [ ] Review and lock the [Screen Contract](Screen-Contract)
+- [ ] `auth/sign-in`: form and auth adapter (password, OAuth list, magic link, passkey) · [#34](https://github.com/mantavyamstudios/wirefront/issues/34)
+- [ ] `tables/members`: list, server query, invite, role change, remove · [#35](https://github.com/mantavyamstudios/wirefront/issues/35)
+- [ ] `dashboards/metrics-overview`: read-only data, charts, date range · [#36](https://github.com/mantavyamstudios/wirefront/issues/36)
+- [ ] Wiring recipes for each: TanStack Query, a Next.js server action, plain `fetch` · [#37](https://github.com/mantavyamstudios/wirefront/issues/37)
+- [ ] Review and lock the [Screen Contract](Screen-Contract) · [#38](https://github.com/mantavyamstudios/wirefront/issues/38)
 
 ## Phase 5: Core SaaS set (32 screens)
 
 The screens a SaaS needs on day one. Progress per category is on [Screen Status](Screen-Status).
 
-- [ ] **App shell:** split the shell out as its own item; screens render content only (`layouts/app-shell`, `layouts/inset-shell`, `layouts/split-shell`)
-- [ ] **Auth (8):** `sign-in`, `sign-up`, `forgot-password`, `reset-password`, `verify-email`, `otp-verify`, `two-factor`, `magic-link-sent`
-- [ ] **Onboarding (2):** `auth/first-run`, `forms/invite-teammates`
-- [ ] **Settings (6):** `profile-settings`, `security-settings`, `notification-settings`, `team-roles`, `settings-and-plans`, `developer-settings`
-- [ ] **Billing & pricing (2):** `settings/billing`, `pricing/three-tier`
-- [ ] **Tables (5):** `members` (pilot), `admin-users`, `invoices`, `api-keys`, `audit-log`
-- [ ] **Dashboards (2):** `metrics-overview` (pilot), `usage`
-- [ ] **Modals (3):** `confirm-delete`, `command-palette`, `create-workspace`
-- [ ] **Empty states (1):** `no-results` as the shared empty-state pattern
-- [ ] Pick a winner for each of the 21 overlapping devl.dev/Wirefront pairs; retire or relabel the other
+- [ ] **App shell:** split the shell out as its own item; screens render content only (`layouts/app-shell`, `layouts/inset-shell`, `layouts/split-shell`) · [#39](https://github.com/mantavyamstudios/wirefront/issues/39)
+- [ ] **Auth (8):** `sign-in`, `sign-up`, `forgot-password`, `reset-password`, `verify-email`, `otp-verify`, `two-factor`, `magic-link-sent` · [#40](https://github.com/mantavyamstudios/wirefront/issues/40)
+- [ ] **Onboarding (2):** `auth/first-run`, `forms/invite-teammates` · [#41](https://github.com/mantavyamstudios/wirefront/issues/41)
+- [ ] **Settings (6):** `profile-settings`, `security-settings`, `notification-settings`, `team-roles`, `settings-and-plans`, `developer-settings` · [#42](https://github.com/mantavyamstudios/wirefront/issues/42)
+- [ ] **Billing & pricing (2):** `settings/billing`, `pricing/three-tier` · [#43](https://github.com/mantavyamstudios/wirefront/issues/43)
+- [ ] **Tables (5):** `members` (pilot), `admin-users`, `invoices`, `api-keys`, `audit-log` · [#44](https://github.com/mantavyamstudios/wirefront/issues/44)
+- [ ] **Dashboards (2):** `metrics-overview` (pilot), `usage` · [#45](https://github.com/mantavyamstudios/wirefront/issues/45)
+- [ ] **Modals (3):** `confirm-delete`, `command-palette`, `create-workspace` · [#46](https://github.com/mantavyamstudios/wirefront/issues/46)
+- [ ] **Empty states (1):** `no-results` as the shared empty-state pattern · [#47](https://github.com/mantavyamstudios/wirefront/issues/47)
+- [ ] Pick a winner for each of the 21 overlapping devl.dev/Wirefront pairs; retire or relabel the other · [#48](https://github.com/mantavyamstudios/wirefront/issues/48)
 
 ## Phase 6: Hardening (all screens)
 
-- [ ] Replace raw colour classes with semantic tokens (2,209 in 138 files), enforced by a lint rule
-- [ ] Logical properties for RTL (129 files use `ml-`/`pr-`/`left-`)
-- [ ] All user-facing strings through the messages object (633+ hard-coded text nodes)
-- [ ] Accessibility: axe in CI, `aria-label` on every icon button, tap targets ≥ 24px (44px on touch), no `href="#"`, correct `autoComplete` / `inputMode`
-- [ ] Deterministic render: no `Math.random` / `new Date()` during render (15 files)
-- [ ] Error boundary per screen
-- [ ] `prefers-reduced-motion` respected everywhere
-- [ ] Tests: contract unit tests, visual regression, per-screen bundle budget
+- [ ] Replace raw colour classes with semantic tokens (2,209 in 138 files), enforced by a lint rule · [#49](https://github.com/mantavyamstudios/wirefront/issues/49)
+- [ ] Logical properties for RTL (129 files use `ml-`/`pr-`/`left-`) · [#50](https://github.com/mantavyamstudios/wirefront/issues/50)
+- [ ] All user-facing strings through the messages object (633+ hard-coded text nodes) · [#51](https://github.com/mantavyamstudios/wirefront/issues/51)
+- [ ] Accessibility: axe in CI, `aria-label` on every icon button, tap targets ≥ 24px (44px on touch), no `href="#"`, correct `autoComplete` / `inputMode` · [#52](https://github.com/mantavyamstudios/wirefront/issues/52)
+- [ ] Deterministic render: no `Math.random` / `new Date()` during render (15 files) · [#53](https://github.com/mantavyamstudios/wirefront/issues/53)
+- [ ] Error boundary per screen · [#54](https://github.com/mantavyamstudios/wirefront/issues/54)
+- [ ] `prefers-reduced-motion` respected everywhere · [#55](https://github.com/mantavyamstudios/wirefront/issues/55)
+- [ ] Tests: contract unit tests, visual regression, per-screen bundle budget · [#56](https://github.com/mantavyamstudios/wirefront/issues/56)
 
 ## Phase 7: Remaining screens
 
-Category by category, one PR each. A screen shows a **Ready to wire** badge in the showcase once it passes the [definition of done](Screen-Contract#definition-of-done); unconverted screens show **Preview**.
+Category by category, one PR each. A screen shows a **Ready to wire** badge in the showcase once it passes the [definition of done](Screen-Contract#definition-of-done); unconverted screens show **Preview**. Counts are the screens left in each category after the core set.
+
+- [ ] **Ready to wire / Preview** badge on every screen in the showcase and the index · [#57](https://github.com/mantavyamstudios/wirefront/issues/57)
+- [ ] **Layouts (12):** convert the remaining layout screens · [#58](https://github.com/mantavyamstudios/wirefront/issues/58)
+- [ ] **Forms (3):** convert the remaining form screens · [#59](https://github.com/mantavyamstudios/wirefront/issues/59)
+- [ ] **Auth & Onboarding (10):** convert the remaining auth screens, including the split, glass and inset variants · [#60](https://github.com/mantavyamstudios/wirefront/issues/60)
+- [ ] **Dashboards (10):** convert the remaining dashboard screens · [#61](https://github.com/mantavyamstudios/wirefront/issues/61)
+- [ ] **Tables (5):** convert the remaining table screens · [#62](https://github.com/mantavyamstudios/wirefront/issues/62)
+- [ ] **Filters (4):** convert the filter screens · [#63](https://github.com/mantavyamstudios/wirefront/issues/63)
+- [ ] **Empty states (9):** convert the remaining empty-state screens · [#64](https://github.com/mantavyamstudios/wirefront/issues/64)
+- [ ] **Settings (13):** convert the remaining settings screens · [#65](https://github.com/mantavyamstudios/wirefront/issues/65)
+- [ ] **Cards (10):** convert the card screens · [#66](https://github.com/mantavyamstudios/wirefront/issues/66)
+- [ ] **Modals (7):** convert the remaining modal screens · [#67](https://github.com/mantavyamstudios/wirefront/issues/67)
+- [ ] **Charts (9):** convert the chart screens · [#68](https://github.com/mantavyamstudios/wirefront/issues/68)
+- [ ] **Timelines (12):** convert the timeline screens · [#69](https://github.com/mantavyamstudios/wirefront/issues/69)
+- [ ] **Calendars (10):** convert the calendar screens · [#70](https://github.com/mantavyamstudios/wirefront/issues/70)
+- [ ] **Profile (11):** convert the profile screens · [#71](https://github.com/mantavyamstudios/wirefront/issues/71)
+- [ ] **Toasts & banners (6):** convert the toast and banner screens · [#72](https://github.com/mantavyamstudios/wirefront/issues/72)
+- [ ] **Pricing (5):** convert the remaining pricing screens · [#73](https://github.com/mantavyamstudios/wirefront/issues/73)
+- [ ] **Tours & coachmarks (6):** convert the tour screens · [#74](https://github.com/mantavyamstudios/wirefront/issues/74)
+- [ ] **Threads & comments (6):** convert the thread screens · [#75](https://github.com/mantavyamstudios/wirefront/issues/75)
+- [ ] **AI & Agents (5):** convert the AI screens · [#76](https://github.com/mantavyamstudios/wirefront/issues/76)
+- [ ] **Dev tools (3):** convert the dev-tools screens · [#77](https://github.com/mantavyamstudios/wirefront/issues/77)
+- [ ] **Apps (7):** convert the app screens · [#78](https://github.com/mantavyamstudios/wirefront/issues/78)
+- [ ] **Personal (3):** convert the personal screens · [#79](https://github.com/mantavyamstudios/wirefront/issues/79)
+- [ ] **Commerce (2):** convert the commerce screens · [#80](https://github.com/mantavyamstudios/wirefront/issues/80)
 
 ## Phase 8: Launch
 
-- [ ] Host the showcase and registry on a public domain; set `VITE_SITE_URL`
-- [ ] Docs page per screen: props table, schema, OpenAPI excerpt, wiring recipes
-- [ ] Versioning with changesets, a changelog and migration notes
-- [ ] Submit `@wirefront` to the [shadcn registry directory](Distribution#shadcn-registry-directory)
-- [ ] Optional: `create-wirefront-app` starter wired to one reference backend
+- [ ] Host the showcase and registry on a public domain; set `VITE_SITE_URL` · [#81](https://github.com/mantavyamstudios/wirefront/issues/81)
+- [ ] Docs page per screen: props table, schema, OpenAPI excerpt, wiring recipes · [#82](https://github.com/mantavyamstudios/wirefront/issues/82)
+- [ ] Versioning with changesets, a changelog and migration notes · [#83](https://github.com/mantavyamstudios/wirefront/issues/83)
+- [ ] Submit `@wirefront` to the [shadcn registry directory](Distribution#shadcn-registry-directory) · [#84](https://github.com/mantavyamstudios/wirefront/issues/84)
+- [ ] Optional: `create-wirefront-app` starter wired to one reference backend · [#85](https://github.com/mantavyamstudios/wirefront/issues/85)
