@@ -9,7 +9,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 | [0. Foundation](#phase-0-foundation) | Licence, CLA, naming, CI, contract spec | ✅ |
 | [1. Kit swap](#phase-1-kit-swap-coss-ui--shadcnui-base-ui) | Replace coss ui with shadcn/ui (Base UI) | ✅ |
 | [2. Registry that installs](#phase-2-a-registry-that-installs) | Every item installs into Next.js, TanStack Start and Vite | ✅ |
-| [3. Contract infrastructure](#phase-3-contract-infrastructure) | Provider, shared types, form, list and mutation patterns | ⏳ |
+| [3. Contract infrastructure](#phase-3-contract-infrastructure) | Provider, shared types, form, list and mutation patterns | ✅ |
 | [4. Pilot](#phase-4-pilot-3-screens) | 3 screens that lock the pattern | ⏳ |
 | [5. Core SaaS set](#phase-5-core-saas-set-32-screens) | 32 screens a SaaS needs on day one | ⏳ |
 | [6. Hardening](#phase-6-hardening-all-screens) | Tokens, a11y, i18n, RTL, tests, across all screens | ⏳ |
@@ -56,21 +56,21 @@ Done before the screen refactor, so the 200 screen files are only rewritten once
 
 ## Phase 3: Contract infrastructure
 
-- [ ] `WirefrontProvider`: `Link` adapter, toast, Intl formatters (locale, time zone, currency), messages, `can()` permissions · [#26](https://github.com/mantavyamstudios/wirefront/issues/26)
-- [ ] Shared types: `AsyncStatus`, `ListQuery` (page, sort, filters, search), `ServerErrors`, `ActionResult` · [#27](https://github.com/mantavyamstudios/wirefront/issues/27)
-- [ ] Form pattern: Base UI `Form`, zod validation in `onFormSubmit`, server field errors through `<Form errors>`, pending and disabled states · [#28](https://github.com/mantavyamstudios/wirefront/issues/28)
-- [ ] List pattern: controlled server-side query, row selection, bulk actions, virtualisation for long lists · [#29](https://github.com/mantavyamstudios/wirefront/issues/29)
-- [ ] Mutation pattern: Promise callbacks, optimistic update with rollback, pending state per row · [#30](https://github.com/mantavyamstudios/wirefront/issues/30)
-- [ ] Screens stop shipping their own theme provider (theme via `WirefrontProvider`) · [#87](https://github.com/mantavyamstudios/wirefront/issues/87)
-- [ ] State switcher in the interaction panel: ready / loading / empty / error / forbidden · [#31](https://github.com/mantavyamstudios/wirefront/issues/31)
-- [ ] Generate MSW handlers from fixtures, and an OpenAPI spec from the zod schemas · [#32](https://github.com/mantavyamstudios/wirefront/issues/32)
-- [ ] Contract checker script: fails a screen whose `view.tsx` contains hard-coded data, `setTimeout` or framework imports · [#33](https://github.com/mantavyamstudios/wirefront/issues/33)
+- [x] `WirefrontProvider`: `Link` adapter, toast, Intl formatters (locale, time zone, currency), messages, `can()` permissions · [#26](https://github.com/mantavyamstudios/wirefront/issues/26)
+- [x] Shared types: `AsyncStatus`, `ListQuery` (page, sort, filters, search), `ServerErrors`, `ActionResult` · [#27](https://github.com/mantavyamstudios/wirefront/issues/27)
+- [x] Form pattern: Base UI `Form`, zod validation in `onFormSubmit`, server field errors through `<Form errors>`, pending and disabled states · [#28](https://github.com/mantavyamstudios/wirefront/issues/28)
+- [x] List pattern: controlled server-side query, row selection, bulk actions, virtualisation for long lists · [#29](https://github.com/mantavyamstudios/wirefront/issues/29)
+- [x] Mutation pattern: Promise callbacks, optimistic update with rollback, pending state per row · [#30](https://github.com/mantavyamstudios/wirefront/issues/30)
+- [x] Screens stop shipping their own theme provider (theme via `WirefrontProvider`) · [#87](https://github.com/mantavyamstudios/wirefront/issues/87)
+- [x] State switcher in the interaction panel: ready / loading / empty / error / forbidden · [#31](https://github.com/mantavyamstudios/wirefront/issues/31)
+- [x] Generate MSW handlers from fixtures, and an OpenAPI spec from the zod schemas · [#32](https://github.com/mantavyamstudios/wirefront/issues/32)
+- [x] Contract checker script: fails a screen whose `view.tsx` contains hard-coded data, `setTimeout` or framework imports · [#33](https://github.com/mantavyamstudios/wirefront/issues/33)
 
 ## Phase 4: Pilot (3 screens)
 
 Each covers one pattern. The contract is locked after review of these three.
 
-- [ ] `auth/sign-in`: form and auth adapter (password, OAuth list, magic link, passkey) · [#34](https://github.com/mantavyamstudios/wirefront/issues/34)
+- [x] `auth/sign-in`: form and auth adapter (password, OAuth list, magic link, passkey) · [#34](https://github.com/mantavyamstudios/wirefront/issues/34)
 - [ ] `tables/members`: list, server query, invite, role change, remove · [#35](https://github.com/mantavyamstudios/wirefront/issues/35)
 - [ ] `dashboards/metrics-overview`: read-only data, charts, date range · [#36](https://github.com/mantavyamstudios/wirefront/issues/36)
 - [ ] Wiring recipes for each: TanStack Query, a Next.js server action, plain `fetch` · [#37](https://github.com/mantavyamstudios/wirefront/issues/37)

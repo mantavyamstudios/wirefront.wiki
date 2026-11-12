@@ -127,3 +127,11 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** checks are designed from an explicit list of failure modes (`TESTING.md`), each mapped to a check and a tier: fast on every push, heavy once per phase and in CI. Browser checks start their own fresh dev server on a free port, warm it up, and always retire it afterwards; they measure only settled layouts, fail at once with the real error when a screen crashes (`<html data-design-error>`), and report progress with live status files and `[alert]` lines for slow screens and stalls. Previews and visual captures are deterministic: seeded `Math.random`, a paused virtual clock advanced step by step after loading (timer-driven demos are fast-forwarded), real-time animations made instant, continuous motion treated as steady state, one browser context per capture.
 - **Why:** gaps surfaced one at a time when tests were added reactively (a fixed delay, looser TypeScript settings than builders', a stale dev server whose crash looked like "never settled"). Skipping tests to move faster would compound regressions across the 200-screen refactor.
 - **Effect:** the first full runs found and fixed seven buttons rendering links without `nativeButton={false}`, a hydration mismatch in settings/localization, a Recharts warning on every chart, a race in the capture runner, Vite reloading pages mid-test (a dependency scan mistook demo text for an import), and four sources of nondeterminism in captures. Accessibility debt is now a baseline (1,314 violating elements on 193 screen/viewports) that Phase 6 drives down.
+
+## D-014: Actions may resolve with nothing
+
+*2026-11-13* · Phase 3
+
+- **Decision:** `Action` is `(input) => Promise<ActionResult | void>`: a builder can pass a plain `async (x) => { await api(x) }`, return `ok()`/`fail()` on some paths, or throw. Biome's `noConfusingVoidType` is ignored on exactly the two lines that need `void` (the `Action` type and `optimistic`), each with its reason.
+- **Why:** void-free alternatives reject real builder code; the tests showed TypeScript's contextual typing breaks every union without `void`. Requiring `return ok()` everywhere would add friction to every wiring.
+- **Effect:** approved by the maintainer as a targeted exception; the rule stays on everywhere else.
