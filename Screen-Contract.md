@@ -44,7 +44,7 @@ Rules:
 2. **Actions return Promises.** The view shows pending state, applies optimistic updates when it is safe, rolls back on rejection and shows the error. No `setTimeout` fake latency.
 3. **Every state is built in:** loading (skeleton), empty, error with retry, forbidden, partial data. Each is reachable through props.
 4. **Lists are controlled.** Pagination, sort, filters and search are a `ListQuery` the builder sends to their API.
-5. **Forms validate with the zod schema** on the client and accept `serverErrors` (field → message) for errors the API returns.
+5. **Forms use Base UI `Form` and `Field`.** Values are validated with the screen's zod schema in `onFormSubmit`; field errors the API returns (field → message) are passed to `<Form errors>`, which clears each one as the user edits that field.
 6. **No framework imports.** Links, toasts, formatting, strings and permissions come from `WirefrontProvider`.
 7. **Deterministic render.** No `Math.random()`, `Date.now()` or `new Date()` during render; time arrives as props or through the provider.
 8. **Client boundary.** Interactive views start with `"use client"`.

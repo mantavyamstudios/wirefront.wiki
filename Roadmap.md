@@ -30,7 +30,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 - [ ] GitHub Actions CI: typecheck, lint, build, responsive audit · [#8](https://github.com/mantavyamstudios/wirefront/issues/8)
 - [ ] `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue and PR templates · [#9](https://github.com/mantavyamstudios/wirefront/issues/9)
 - [ ] Write the [Screen Contract](Screen-Contract) into the repo as the source of truth · [#10](https://github.com/mantavyamstudios/wirefront/issues/10)
-- 🔒 Decide the form library: Base UI `Form` (no extra dependency) or React Hook Form ([Decisions](Decisions#open-decisions)) · [#11](https://github.com/mantavyamstudios/wirefront/issues/11)
+- [x] Decide the form library: Base UI `Form` for everything ([Decisions](Decisions#d-006-base-ui-for-everything-including-forms)) · [#11](https://github.com/mantavyamstudios/wirefront/issues/11)
 
 ## Phase 1: Kit swap (coss ui → shadcn/ui Base UI)
 
@@ -58,7 +58,7 @@ Done before the screen refactor, so the 200 screen files are only rewritten once
 
 - [ ] `WirefrontProvider`: `Link` adapter, toast, Intl formatters (locale, time zone, currency), messages, `can()` permissions · [#26](https://github.com/mantavyamstudios/wirefront/issues/26)
 - [ ] Shared types: `AsyncStatus`, `ListQuery` (page, sort, filters, search), `ServerErrors`, `ActionResult` · [#27](https://github.com/mantavyamstudios/wirefront/issues/27)
-- [ ] Form pattern: zod validation, `serverErrors` mapped to fields, pending and disabled states · [#28](https://github.com/mantavyamstudios/wirefront/issues/28)
+- [ ] Form pattern: Base UI `Form`, zod validation in `onFormSubmit`, server field errors through `<Form errors>`, pending and disabled states · [#28](https://github.com/mantavyamstudios/wirefront/issues/28)
 - [ ] List pattern: controlled server-side query, row selection, bulk actions, virtualisation for long lists · [#29](https://github.com/mantavyamstudios/wirefront/issues/29)
 - [ ] Mutation pattern: Promise callbacks, optimistic update with rollback, pending state per row · [#30](https://github.com/mantavyamstudios/wirefront/issues/30)
 - [ ] State switcher in the interaction panel: ready / loading / empty / error / forbidden · [#31](https://github.com/mantavyamstudios/wirefront/issues/31)

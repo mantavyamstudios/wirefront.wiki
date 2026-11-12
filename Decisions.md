@@ -6,7 +6,6 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 
 | # | Question | Options | Needed by |
 |---|---|---|---|
-| O-1 | Form library | Base UI `Form` (no extra dependency) · React Hook Form | Phase 3 |
 | O-2 | Hosting and domain for the showcase and registry | — | Phase 8 |
 
 ## D-001: Wirefront stays AGPL-3.0
@@ -48,7 +47,7 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 | `preview-card` | `hover-card` |
 | `otp-field` | `input-otp` |
 | `autocomplete` | `combobox` |
-| `form`, `field`, `fieldset` | `field` + the chosen form library (O-1) |
+| `form`, `field`, `fieldset` | `field` + Base UI `Form` ([D-006](#d-006-base-ui-for-everything-including-forms)) |
 | `frame`, `group`, `meter`, `toolbar`, `segmented-control`, `checkbox-group`, `number-field`, `auth-split-layout` | rebuilt as `@wirefront/*` items |
 | everything else (`button`, `dialog`, `select`, `tabs`, `table`, …) | same name |
 
@@ -59,3 +58,11 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** screens never fetch, route or pick a backend. Data and actions arrive through props; framework concerns go through `WirefrontProvider`.
 - **Why:** builders use every stack. Wirefront's value is that the UI is finished and wiring is a few lines in whatever stack they chose.
 - **Effect:** see [Screen Contract](Screen-Contract).
+
+## D-006: Base UI for everything, including forms
+
+*2026-11-12* · [#11](https://github.com/mantavyamstudios/wirefront/issues/11)
+
+- **Decision:** forms use Base UI's own `Form` and `Field`; no React Hook Form or other form library. Base UI is the only primitive layer across Wirefront.
+- **Why:** Base UI is stable and is the default base for new shadcn projects, so builders already have it. Its `Form` covers the contract natively: `onFormSubmit` hands over the values as an object, and the `errors` prop takes server-side field errors (cleared as soon as the user edits that field). No extra dependency ships with any screen.
+- **Effect:** the form pattern is: validate the values with the screen's zod schema in `onFormSubmit`, call the builder's Promise callback, and pass any returned field errors to `<Form errors>`. Field-level async checks (for example "username taken") use `Field.Root validate` with `validationMode` and `validationDebounceTime`.
