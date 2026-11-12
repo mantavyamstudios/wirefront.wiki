@@ -11,15 +11,15 @@ Target experience once [Phase 2](Roadmap#phase-2-a-registry-that-installs) and [
 npx shadcn@latest registry add @wirefront=https://<domain>/r/{name}.json
 
 # install a screen; shadcn/ui primitives it needs are installed too
-npx shadcn@latest add @wirefront/members-table
+npx shadcn@latest add @wirefront/tables-members
 ```
 
 The registry serves:
 
-- `/r/{name}.json`: one item per screen, plus `@wirefront/*` primitives that shadcn doesn't have.
+- `/r/{name}.json`: one item per screen (`<category>-<design>`, e.g. `tables-members`), plus Wirefront's own components (`command`, `otp-field`, …). Every file installs under a `wirefront/` folder ([D-012](Decisions#d-012-wirefront-files-install-under-wirefront-folders)).
 - `/r/registry.json`: the index, with `name`, `type` and `description` per item (searchable by the CLI).
 
-Every item is validated with `npx shadcn registry validate` in CI.
+Every item and the index are validated against shadcn's own schemas (`shadcn/schema`) in `npm test`, and `npm run test:install` installs them all into fresh Next.js, Vite and TanStack Start apps.
 
 ## shadcn registry directory
 

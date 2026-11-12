@@ -8,7 +8,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 |---|---|---|
 | [0. Foundation](#phase-0-foundation) | Licence, CLA, naming, CI, contract spec | ✅ |
 | [1. Kit swap](#phase-1-kit-swap-coss-ui--shadcnui-base-ui) | Replace coss ui with shadcn/ui (Base UI) | ✅ |
-| [2. Registry that installs](#phase-2-a-registry-that-installs) | Every item installs into Next.js, TanStack Start and Vite | 🚧 |
+| [2. Registry that installs](#phase-2-a-registry-that-installs) | Every item installs into Next.js, TanStack Start and Vite | ✅ |
 | [3. Contract infrastructure](#phase-3-contract-infrastructure) | Provider, shared types, form, list and mutation patterns | ⏳ |
 | [4. Pilot](#phase-4-pilot-3-screens) | 3 screens that lock the pattern | ⏳ |
 | [5. Core SaaS set](#phase-5-core-saas-set-32-screens) | 32 screens a SaaS needs on day one | ⏳ |
@@ -45,15 +45,14 @@ Done before the screen refactor, so the 200 screen files are only rewritten once
 
 ## Phase 2: A registry that installs
 
-- [ ] `"use client"` on every interactive item (0 of 130 stateful screens have it today, so Next.js App Router installs fail) · [#18](https://github.com/mantavyamstudios/wirefront/issues/18)
+- [x] `"use client"` on every interactive item (0 of 130 stateful screens have it today, so Next.js App Router installs fail) · [#18](https://github.com/mantavyamstudios/wirefront/issues/18)
 - [x] Ship `chart.tsx` with the 7 chart items and list `recharts` as a dependency · [#19](https://github.com/mantavyamstudios/wirefront/issues/19)
 - [x] Ship or replace the PNG figures used by 5 screens (`auth/login`, `auth/onboarding`, `auth/check-email`, `auth/waitlist`, `empty-states/inbox-zero`) · [#20](https://github.com/mantavyamstudios/wirefront/issues/20)
 - [x] Inline `@wirefront/ui/hooks/*` and declare `prism-react-renderer` (found by the registry test) · [#86](https://github.com/mantavyamstudios/wirefront/issues/86)
-- [ ] Stop shipping `_devl-frame.tsx` (showcase-only, it changes the consumer's `<html>`) · [#21](https://github.com/mantavyamstudios/wirefront/issues/21)
-- [ ] Root `registry.json` index, validated with `shadcn registry validate` · [#22](https://github.com/mantavyamstudios/wirefront/issues/22)
-- [ ] `registryDependencies` point at shadcn names, Wirefront-only primitives point at `@wirefront/*` · [#23](https://github.com/mantavyamstudios/wirefront/issues/23)
-- [ ] Theme tokens shipped through `cssVars` so screens look right in a fresh project · [#24](https://github.com/mantavyamstudios/wirefront/issues/24)
-- [ ] CI job: install every item into fresh Next.js, TanStack Start and Vite apps, then typecheck and build each · [#25](https://github.com/mantavyamstudios/wirefront/issues/25)
+- [x] Stop shipping `_devl-frame.tsx` (showcase-only, it changes the consumer's `<html>`) · [#21](https://github.com/mantavyamstudios/wirefront/issues/21)
+- [x] Root `registry.json` index, validated with `shadcn registry validate` · [#22](https://github.com/mantavyamstudios/wirefront/issues/22)
+- [x] Theme tokens shipped through `cssVars` so screens look right in a fresh project · [#24](https://github.com/mantavyamstudios/wirefront/issues/24)
+- [x] CI job: install every item into fresh Next.js, TanStack Start and Vite apps, then typecheck and build each · [#25](https://github.com/mantavyamstudios/wirefront/issues/25)
 
 ## Phase 3: Contract infrastructure
 
@@ -62,6 +61,7 @@ Done before the screen refactor, so the 200 screen files are only rewritten once
 - [ ] Form pattern: Base UI `Form`, zod validation in `onFormSubmit`, server field errors through `<Form errors>`, pending and disabled states · [#28](https://github.com/mantavyamstudios/wirefront/issues/28)
 - [ ] List pattern: controlled server-side query, row selection, bulk actions, virtualisation for long lists · [#29](https://github.com/mantavyamstudios/wirefront/issues/29)
 - [ ] Mutation pattern: Promise callbacks, optimistic update with rollback, pending state per row · [#30](https://github.com/mantavyamstudios/wirefront/issues/30)
+- [ ] Screens stop shipping their own theme provider (theme via `WirefrontProvider`) · [#87](https://github.com/mantavyamstudios/wirefront/issues/87)
 - [ ] State switcher in the interaction panel: ready / loading / empty / error / forbidden · [#31](https://github.com/mantavyamstudios/wirefront/issues/31)
 - [ ] Generate MSW handlers from fixtures, and an OpenAPI spec from the zod schemas · [#32](https://github.com/mantavyamstudios/wirefront/issues/32)
 - [ ] Contract checker script: fails a screen whose `view.tsx` contains hard-coded data, `setTimeout` or framework imports · [#33](https://github.com/mantavyamstudios/wirefront/issues/33)
@@ -89,6 +89,7 @@ The screens a SaaS needs on day one. Progress per category is on [Screen Status]
 - [ ] **Dashboards (2):** `metrics-overview` (pilot), `usage` · [#45](https://github.com/mantavyamstudios/wirefront/issues/45)
 - [ ] **Modals (3):** `confirm-delete`, `command-palette`, `create-workspace` · [#46](https://github.com/mantavyamstudios/wirefront/issues/46)
 - [ ] **Empty states (1):** `no-results` as the shared empty-state pattern · [#47](https://github.com/mantavyamstudios/wirefront/issues/47)
+- [ ] Rename screen exports from `*ShowcasePage` to the screen's component name · [#88](https://github.com/mantavyamstudios/wirefront/issues/88)
 - [ ] Pick a winner for each of the 21 overlapping devl.dev/Wirefront pairs; retire or relabel the other · [#48](https://github.com/mantavyamstudios/wirefront/issues/48)
 
 ## Phase 6: Hardening (all screens)
@@ -136,6 +137,7 @@ Category by category, one PR each. A screen shows a **Ready to wire** badge in t
 - [ ] Host the showcase and registry on a public domain; set `VITE_SITE_URL` · [#81](https://github.com/mantavyamstudios/wirefront/issues/81)
 - [ ] Docs page per screen: props table, schema, OpenAPI excerpt, wiring recipes · [#82](https://github.com/mantavyamstudios/wirefront/issues/82)
 - [ ] Versioning with changesets, a changelog and migration notes · [#83](https://github.com/mantavyamstudios/wirefront/issues/83)
+- [ ] Point screens at `@wirefront/*` for Wirefront's own components once the namespace resolves (shadcn names done in Phase 2; standalone items already published) · [#23](https://github.com/mantavyamstudios/wirefront/issues/23)
 - [ ] Submit `@wirefront` to the [shadcn registry directory](Distribution#shadcn-registry-directory) · [#84](https://github.com/mantavyamstudios/wirefront/issues/84)
 - [ ] Optional: `create-wirefront-app` starter wired to one reference backend · [#85](https://github.com/mantavyamstudios/wirefront/issues/85)
 
@@ -153,4 +155,5 @@ What runs, and where. A red gate is fixed at the cause, never silenced.
 | Production build | `npm run build` | | ✅ |
 | Lint gate: no new lint problems vs `lint-baseline.json` ([D-007](Decisions#d-007-lint-ratchet-instead-of-a-red-or-silenced-lint)); vendored shadcn/ui files excluded ([D-010](Decisions#d-010-vendored-shadcnui-code-is-not-linted)) | `npm run lint:gate` | ✅ | ✅ |
 | Full lint report (existing debt, non-blocking) | `npm run lint` | | ✅ |
-| Responsive audit at 375 / 768 / 1024 / 1440px | `npm run audit:responsive -- --strict` | | ✅ |
+| Responsive audit at 375 / 768 / 1024 / 1440px, each screen measured only once its layout has settled ([D-011](Decisions#d-011-browser-tests-measure-only-settled-layouts)) | `npm run audit:responsive -- --strict` | | ✅ |
+| Install every item into fresh shadcn Next.js, Vite and TanStack Start apps, then typecheck and build | `npm run test:install` | | ✅ |

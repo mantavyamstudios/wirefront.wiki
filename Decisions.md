@@ -103,3 +103,19 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** Biome skips the 36 shadcn/ui components in `packages/ui/src/components/ui/`, listed by name in `biome.json`. Wirefront's own components in the same folder are linted as usual. A test fails if the exclusion list and the files carrying shadcn's MIT header ever differ.
 - **Why:** they are upstream code installed with the shadcn CLI and kept byte-identical so `shadcn add --overwrite` updates them cleanly. Their 29 findings (mostly type-only `React` imports) belong upstream.
 - **Effect:** the lint gate covers only code Wirefront owns.
+
+## D-011: Browser tests measure only settled layouts
+
+*2026-11-12*
+
+- **Decision:** the responsive audit and the preview snapshots measure or capture a screen only when its layout has settled (`scripts/lib/settle.ts`): the design route has marked itself mounted (`<html data-design-ready>`), fonts and layout-affecting images have loaded, no entrance/exit animation is running, and every element's layout box and every SVG element's attributes have been unchanged for 300ms. Infinite animations and long timers (2s or more, such as undo countdowns) count as steady state.
+- **Why:** a fixed delay measured screens mid-settle on slower machines (CI failed code-review on a transient first paint) and captured charts half-drawn. Time is never what decides when to measure.
+- **Effect:** there's no "measure anyway" fallback. A screen still changing after 45s (`SETTLE_WATCHDOG_MS`, a hang detector) fails as "layout never settled".
+
+## D-012: Wirefront files install under wirefront/ folders
+
+*2026-11-12* · [#25](https://github.com/mantavyamstudios/wirefront/issues/25)
+
+- **Decision:** every file a Wirefront registry item installs lands under `components/wirefront/`, `hooks/wirefront/` or `lib/wirefront/`, placed with shadcn `target`s (`@components/wirefront/…`) so the builder's own aliases are respected. shadcn/ui primitives still come from the builder's own `components/ui`.
+- **Why:** the install test found real collisions (the shadcn Next.js template's own `components/theme-provider.tsx`), and names like `chart.tsx`, `command.tsx` or `use-media-query.ts` are common in builders' projects.
+- **Effect:** installing Wirefront never overwrites a builder's file; the install test fails if it ever does.
