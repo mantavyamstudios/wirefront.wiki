@@ -135,3 +135,11 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** `Action` is `(input) => Promise<ActionResult | void>`: a builder can pass a plain `async (x) => { await api(x) }`, return `ok()`/`fail()` on some paths, or throw. Biome's `noConfusingVoidType` is ignored on exactly the two lines that need `void` (the `Action` type and `optimistic`), each with its reason.
 - **Why:** void-free alternatives reject real builder code; the tests showed TypeScript's contextual typing breaks every union without `void`. Requiring `return ok()` everywhere would add friction to every wiring.
 - **Effect:** approved by the maintainer as a targeted exception; the rule stays on everywhere else.
+
+## D-015: Screen Contract locked (v1)
+
+*2026-11-13*
+
+- **Decision:** lock the [Screen Contract](Screen-Contract) after the Phase 4 pilot (`auth/sign-in`, `tables/members`, `dashboards/metrics-overview`).
+- **Why:** the three pilots cover the patterns the rest of the catalogue needs (forms, server-driven lists with mutations, read-only data). Converting them added five rules: unwired means hidden, raw values in and formatted out, confirmed destructive actions with rolled-back optimistic updates, server-safe schemas, and lists that report every change.
+- **Effect:** every Phase 5+ screen is converted to this contract. Changes go through a pull request to `SCREEN-CONTRACT.md` with a decision here. The contract test checks fixtures against each operation's response schema, and the browser check fails a ready-to-wire screen with any axe violation in any declared state.

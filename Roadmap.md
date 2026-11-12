@@ -10,8 +10,8 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 | [1. Kit swap](#phase-1-kit-swap-coss-ui--shadcnui-base-ui) | Replace coss ui with shadcn/ui (Base UI) | ✅ |
 | [2. Registry that installs](#phase-2-a-registry-that-installs) | Every item installs into Next.js, TanStack Start and Vite | ✅ |
 | [3. Contract infrastructure](#phase-3-contract-infrastructure) | Provider, shared types, form, list and mutation patterns | ✅ |
-| [4. Pilot](#phase-4-pilot-3-screens) | 3 screens that lock the pattern | ⏳ |
-| [5. Core SaaS set](#phase-5-core-saas-set-32-screens) | 32 screens a SaaS needs on day one | ⏳ |
+| [4. Pilot](#phase-4-pilot-3-screens) | 3 screens that lock the pattern | ✅ |
+| [5. Core SaaS set](#phase-5-core-saas-set-32-screens) | 32 screens a SaaS needs on day one | 🚧 |
 | [6. Hardening](#phase-6-hardening-all-screens) | Tokens, a11y, i18n, RTL, tests, across all screens | ⏳ |
 | [7. Remaining screens](#phase-7-remaining-screens) | Everything else, category by category | ⏳ |
 | [8. Launch](#phase-8-launch) | Hosted site, docs, shadcn registry directory | ⏳ |
@@ -71,10 +71,10 @@ Done before the screen refactor, so the 200 screen files are only rewritten once
 Each covers one pattern. The contract is locked after review of these three.
 
 - [x] `auth/sign-in`: form and auth adapter (password, OAuth list, magic link, passkey) · [#34](https://github.com/mantavyamstudios/wirefront/issues/34)
-- [ ] `tables/members`: list, server query, invite, role change, remove · [#35](https://github.com/mantavyamstudios/wirefront/issues/35)
-- [ ] `dashboards/metrics-overview`: read-only data, charts, date range · [#36](https://github.com/mantavyamstudios/wirefront/issues/36)
-- [ ] Wiring recipes for each: TanStack Query, a Next.js server action, plain `fetch` · [#37](https://github.com/mantavyamstudios/wirefront/issues/37)
-- [ ] Review and lock the [Screen Contract](Screen-Contract) · [#38](https://github.com/mantavyamstudios/wirefront/issues/38)
+- [x] `tables/members`: list, server query, invite, role change, remove · [#35](https://github.com/mantavyamstudios/wirefront/issues/35)
+- [x] `dashboards/metrics-overview`: read-only data, charts, date range · [#36](https://github.com/mantavyamstudios/wirefront/issues/36)
+- [x] Wiring recipes for each: TanStack Query, a Next.js server action, plain `fetch` · [#37](https://github.com/mantavyamstudios/wirefront/issues/37)
+- [x] Review and lock the [Screen Contract](Screen-Contract) · [#38](https://github.com/mantavyamstudios/wirefront/issues/38)
 
 ## Phase 5: Core SaaS set (32 screens)
 
