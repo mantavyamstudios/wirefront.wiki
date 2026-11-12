@@ -10,9 +10,9 @@ By [Mantavyam Studios](https://mantavyam.com) · Licensed [AGPL-3.0](https://git
 |---|---|
 | Screens in the showcase | 200 across 23 categories |
 | Screens that are **ready to wire** | 0 / 200 |
-| Current phase | [Phase 2: A registry that installs](Roadmap#phase-2-a-registry-that-installs) (Phases 0–1 done) |
+| Current phase | [Phase 3: Contract infrastructure](Roadmap#phase-3-contract-infrastructure) (Phases 0–2 and the testing foundation done) |
 | UI kit | shadcn/ui (base-nova) on Base UI, plus 5 Wirefront components ([D-004](Decisions#d-004-replace-coss-ui-with-shadcnui-base-ui)) |
-| Quality gates | Pre-push hook and CI: typecheck, licence headers, lint gate, 254 tests, build, strict responsive audit ([details](Roadmap#quality-gates)) |
+| Quality gates | Every push: typecheck (incl. builder-strict), licence headers, lint gate, unit tests. Every phase and CI: install into fresh apps, browser (errors, hydration, a11y), responsive audit, visual regression ([details](Roadmap#quality-gates)) |
 | Registry | All 200 items pass the install-integrity test; Next.js `"use client"` and the cross-framework install job are still open ([Phase 2](Roadmap#phase-2-a-registry-that-installs)) |
 
 ## Pages

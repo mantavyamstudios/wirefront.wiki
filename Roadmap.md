@@ -145,15 +145,18 @@ Category by category, one PR each. A screen shows a **Ready to wire** badge in t
 
 ## Quality gates
 
-What runs, and where. A red gate is fixed at the cause, never silenced.
+Designed from the ways Wirefront can fail ([TESTING.md](https://github.com/mantavyamstudios/wirefront/blob/main/TESTING.md) maps each failure mode to its check, [D-013](Decisions#d-013-testing-foundation)). A red check is fixed at the cause, never silenced.
 
-| Check | Command | Pre-push hook | CI |
-|---|---|---|---|
-| Types (all workspaces and tests) | `npm run typecheck` | ✅ | ✅ |
-| Licence headers | `npm run spdx:check` | ✅ | ✅ |
-| Tests: catalogue, navigation, server render of all 200 screens, registry installability, licence headers, lint gate | `npm test` | ✅ | ✅ |
-| Production build | `npm run build` | | ✅ |
-| Lint gate: no new lint problems vs `lint-baseline.json` ([D-007](Decisions#d-007-lint-ratchet-instead-of-a-red-or-silenced-lint)); vendored shadcn/ui files excluded ([D-010](Decisions#d-010-vendored-shadcnui-code-is-not-linted)) | `npm run lint:gate` | ✅ | ✅ |
-| Full lint report (existing debt, non-blocking) | `npm run lint` | | ✅ |
-| Responsive audit at 375 / 768 / 1024 / 1440px, each screen measured only once its layout has settled ([D-011](Decisions#d-011-browser-tests-measure-only-settled-layouts)) | `npm run audit:responsive -- --strict` | | ✅ |
-| Install every item into fresh shadcn Next.js, Vite and TanStack Start apps, then typecheck and build | `npm run test:install` | | ✅ |
+| Check | Command | Tier |
+|---|---|---|
+| Types: app, tests, tooling, and shipped files under the strictest builder template settings | `npm run typecheck` | Every push |
+| Licence headers | `npm run spdx:check` | Every push |
+| Lint gate (per-file baseline, may only shrink) | `npm run lint:gate` | Every push |
+| Unit tests: catalogue, navigation, server render of all 200 screens, registry shape and installability, licence headers, lint gate, alerts | `npm test` | Every push |
+| Install into fresh shadcn Next.js, Vite and TanStack Start apps; typecheck and build | `npm run test:install` | Phase + CI |
+| Browser: runtime errors, hydration, crashed routes, accessibility (axe, baseline may only shrink) | `npm run test:browser` | Phase + CI |
+| Responsive audit at 375 / 768 / 1024 / 1440px, settled layouts only | `npm run audit:responsive -- --strict` | Phase + CI |
+| Visual regression against committed previews | `npm run test:visual` | Phase (local; platform-specific) |
+| All phase checks in sequence | `npm run test:phase` | End of every phase |
+
+Every browser check starts and retires its own fresh server, measures only settled layouts, fails fast with the real error on a crash, and reports progress with `[alert]` lines for slow screens and stalls.

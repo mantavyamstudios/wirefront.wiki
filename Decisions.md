@@ -119,3 +119,11 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** every file a Wirefront registry item installs lands under `components/wirefront/`, `hooks/wirefront/` or `lib/wirefront/`, placed with shadcn `target`s (`@components/wirefront/…`) so the builder's own aliases are respected. shadcn/ui primitives still come from the builder's own `components/ui`.
 - **Why:** the install test found real collisions (the shadcn Next.js template's own `components/theme-provider.tsx`), and names like `chart.tsx`, `command.tsx` or `use-media-query.ts` are common in builders' projects.
 - **Effect:** installing Wirefront never overwrites a builder's file; the install test fails if it ever does.
+
+## D-013: Testing foundation
+
+*2026-11-12*
+
+- **Decision:** checks are designed from an explicit list of failure modes (`TESTING.md`), each mapped to a check and a tier: fast on every push, heavy once per phase and in CI. Browser checks start their own fresh dev server on a free port, warm it up, and always retire it afterwards; they measure only settled layouts, fail at once with the real error when a screen crashes (`<html data-design-error>`), and report progress with live status files and `[alert]` lines for slow screens and stalls. Previews and visual captures are deterministic: seeded `Math.random`, a paused virtual clock advanced step by step after loading (timer-driven demos are fast-forwarded), real-time animations made instant, continuous motion treated as steady state, one browser context per capture.
+- **Why:** gaps surfaced one at a time when tests were added reactively (a fixed delay, looser TypeScript settings than builders', a stale dev server whose crash looked like "never settled"). Skipping tests to move faster would compound regressions across the 200-screen refactor.
+- **Effect:** the first full runs found and fixed seven buttons rendering links without `nativeButton={false}`, a hydration mismatch in settings/localization, a Recharts warning on every chart, a race in the capture runner, Vite reloading pages mid-test (a dependency scan mistook demo text for an import), and four sources of nondeterminism in captures. Accessibility debt is now a baseline (1,314 violating elements on 193 screen/viewports) that Phase 6 drives down.
