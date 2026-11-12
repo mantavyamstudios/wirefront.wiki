@@ -38,18 +38,23 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 
 - **Decision:** remove coss ui completely and build on shadcn/ui with the Base UI base, which is shadcn's default since July 2026.
 - **Why:** shadcn/ui and Base UI are MIT and are what shadcn users already have installed; screens then depend on primitives the builder already owns instead of a second kit, and only Wirefront's screens carry AGPL.
-- **Effect:** done in Phase 1, before the screen refactor. Components with no shadcn equivalent become `@wirefront/*` registry items.
+- **Effect:** done in Phase 1, before the screen refactor. 36 components are installed with the shadcn CLI (base-nova style, lucide icons) and keep their MIT header; 5 components with no Base UI equivalent in shadcn are Wirefront's own and are inlined into the registry items that use them. Registry items now depend on plain shadcn names (`button`, `dropdown-menu`, …) instead of `@coss/*`.
 
-| coss ui | shadcn/ui (Base UI) |
+| coss ui | shadcn/ui (base-nova) or Wirefront |
 |---|---|
-| `menu` | `dropdown-menu` |
-| `toast` | `sonner` (or a Base UI Toast item) |
-| `preview-card` | `hover-card` |
-| `otp-field` | `input-otp` |
-| `autocomplete` | `combobox` |
-| `form`, `field`, `fieldset` | `field` + Base UI `Form` ([D-006](#d-006-base-ui-for-everything-including-forms)) |
-| `frame`, `group`, `meter`, `toolbar`, `segmented-control`, `checkbox-group`, `number-field`, `auth-split-layout` | rebuilt as `@wirefront/*` items |
-| everything else (`button`, `dialog`, `select`, `tabs`, `table`, …) | same name |
+| `menu` (`Menu*`, `MenuPopup`, `MenuGroupLabel`, `MenuLinkItem`) | `dropdown-menu` (`DropdownMenu*`, `DropdownMenuContent`, `DropdownMenuLabel`, `DropdownMenuItem render={<a />}`) |
+| `*Popup` in dialog, sheet, select, popover, tooltip, alert-dialog | `*Content` |
+| `DialogPanel`, `SheetPanel` | a plain scrolling `div` (shadcn has no panel part) |
+| `AlertDialogClose` | `AlertDialogCancel` |
+| `CardPanel` · `TabsTab`, `TabsPanel` · `Radio` · `CollapsiblePanel` | `CardContent` · `TabsTrigger`, `TabsContent` · `RadioGroupItem` · `CollapsibleContent` |
+| `ToastPrimitive`, `PopoverPrimitive`, `RadioPrimitive`, `RadioGroupPrimitive` | Base UI imported directly (`@base-ui/react/*`) |
+| Badge `success` / `warning` / `info`, Badge `size` | `secondary` badge + semantic token classes (see [D-009](#d-009-screens-use-stock-shadcnui-apis)) |
+| Button `loading` | `disabled` + `aria-busy` + `<Spinner data-icon="inline-start" />` |
+| Button `destructive-outline` | `destructive` (base-nova's destructive is already the soft style) |
+| `nativeInput`, Textarea/Input/TabsList `size`, Popover `tooltipStyle`, Table `variant`/`render` | removed; equivalent classes or wrappers where the look depended on them |
+| Slider `getAriaLabel` | `aria-labelledby` on the slider, pointing at a visually hidden label |
+| `command`, `autocomplete`, `otp-field`, `checkbox-group`, `segmented-control` | **Wirefront's own components on Base UI** (shadcn's `command` uses cmdk and `input-otp` uses the input-otp package; Wirefront keeps Base UI only) |
+| `accordion`, `combobox`, `context-menu`, `drawer`, `fieldset`, `form`, `frame`, `group`, `meter`, `number-field`, `preview-card`, `sidebar`, `toolbar` | removed (unused) |
 
 ## D-005: Backend-agnostic screen contract
 
@@ -82,3 +87,19 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** a screen never bundles an image. It takes the image as a prop (`illustration: string`); the showcase passes Wirefront's demo image from a sibling `<screen>.showcase.tsx` that the registry doesn't ship.
 - **Why:** shadcn registry items can't carry binary files, and builders want their own artwork anyway.
 - **Effect:** the 5 photo-based screens install cleanly. `<screen>.showcase.tsx` is the first step towards the contract's `demo.tsx`.
+
+## D-009: Screens use stock shadcn/ui APIs
+
+*2026-11-12* · Phase 1
+
+- **Decision:** screens only use props and variants that stock shadcn/ui (base-nova) components have. Where coss had extras, screens express them with classes and Wirefront's semantic tokens: status badges are `variant="secondary"` plus `bg-success/8 text-success-foreground` (or warning, info, error); button loading is `disabled` + `aria-busy` + a leading `Spinner`.
+- **Why:** a builder who already has shadcn's `badge` or `button` must be able to install a Wirefront screen without their component being overwritten or failing to typecheck. Only components shadcn doesn't have on Base UI are Wirefront's own.
+- **Effect:** the success, warning and info tokens are part of Wirefront's theme and ship with the registry items that use them (Phase 2, `cssVars`).
+
+## D-010: Vendored shadcn/ui code is not linted
+
+*2026-11-12* · Phase 1
+
+- **Decision:** Biome skips the 36 shadcn/ui components in `packages/ui/src/components/ui/`, listed by name in `biome.json`. Wirefront's own components in the same folder are linted as usual. A test fails if the exclusion list and the files carrying shadcn's MIT header ever differ.
+- **Why:** they are upstream code installed with the shadcn CLI and kept byte-identical so `shadcn add --overwrite` updates them cleanly. Their 29 findings (mostly type-only `React` imports) belong upstream.
+- **Effect:** the lint gate covers only code Wirefront owns.

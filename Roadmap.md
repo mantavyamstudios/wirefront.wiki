@@ -7,7 +7,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 | Phase | Goal | Status |
 |---|---|---|
 | [0. Foundation](#phase-0-foundation) | Licence, CLA, naming, CI, contract spec | ✅ |
-| [1. Kit swap](#phase-1-kit-swap-coss-ui--shadcnui-base-ui) | Replace coss ui with shadcn/ui (Base UI) | ⏳ |
+| [1. Kit swap](#phase-1-kit-swap-coss-ui--shadcnui-base-ui) | Replace coss ui with shadcn/ui (Base UI) | ✅ |
 | [2. Registry that installs](#phase-2-a-registry-that-installs) | Every item installs into Next.js, TanStack Start and Vite | 🚧 |
 | [3. Contract infrastructure](#phase-3-contract-infrastructure) | Provider, shared types, form, list and mutation patterns | ⏳ |
 | [4. Pilot](#phase-4-pilot-3-screens) | 3 screens that lock the pattern | ⏳ |
@@ -36,12 +36,12 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 
 Done before the screen refactor, so the 200 screen files are only rewritten once.
 
-- [ ] Set up shadcn/ui with the Base UI base (`base-nova` style) in `packages/ui` · [#12](https://github.com/mantavyamstudios/wirefront/issues/12)
-- [ ] Map every coss component to its shadcn equivalent (table in [Decisions](Decisions#d-004-replace-coss-ui-with-shadcnui-base-ui)) · [#13](https://github.com/mantavyamstudios/wirefront/issues/13)
-- [ ] Rebuild the components shadcn doesn't have as Wirefront registry items: `segmented-control`, `frame`, `group`, `meter`, `toolbar`, `fieldset`, `checkbox-group`, `number-field`, `auth-split-layout` · [#14](https://github.com/mantavyamstudios/wirefront/issues/14)
-- [ ] Port the theme tokens (palettes, brand, chart, sidebar, code) to the shadcn token names · [#15](https://github.com/mantavyamstudios/wirefront/issues/15)
-- [ ] Migrate all 200 screens to the new imports; responsive audit and typecheck stay green · [#16](https://github.com/mantavyamstudios/wirefront/issues/16)
-- [ ] Remove coss ui, and its entry from `NOTICE.md` · [#17](https://github.com/mantavyamstudios/wirefront/issues/17)
+- [x] Set up shadcn/ui with the Base UI base (`base-nova` style) in `packages/ui` · [#12](https://github.com/mantavyamstudios/wirefront/issues/12)
+- [x] Map every coss component to its shadcn equivalent (table in [Decisions](Decisions#d-004-replace-coss-ui-with-shadcnui-base-ui)) · [#13](https://github.com/mantavyamstudios/wirefront/issues/13)
+- [x] Rebuild the components shadcn doesn't have as Wirefront registry items: `segmented-control`, `frame`, `group`, `meter`, `toolbar`, `fieldset`, `checkbox-group`, `number-field`, `auth-split-layout` · [#14](https://github.com/mantavyamstudios/wirefront/issues/14)
+- [x] Port the theme tokens (palettes, brand, chart, sidebar, code) to the shadcn token names · [#15](https://github.com/mantavyamstudios/wirefront/issues/15)
+- [x] Migrate all 200 screens to the new imports; responsive audit and typecheck stay green · [#16](https://github.com/mantavyamstudios/wirefront/issues/16)
+- [x] Remove coss ui, and its entry from `NOTICE.md` · [#17](https://github.com/mantavyamstudios/wirefront/issues/17)
 
 ## Phase 2: A registry that installs
 
@@ -151,6 +151,6 @@ What runs, and where. A red gate is fixed at the cause, never silenced.
 | Licence headers | `npm run spdx:check` | ✅ | ✅ |
 | Tests: catalogue, navigation, server render of all 200 screens, registry installability, licence headers, lint gate | `npm test` | ✅ | ✅ |
 | Production build | `npm run build` | | ✅ |
-| Lint gate: no new lint problems vs `lint-baseline.json` ([D-007](Decisions#d-007-lint-ratchet-instead-of-a-red-or-silenced-lint)) | `npm run lint:gate` | ✅ | ✅ |
+| Lint gate: no new lint problems vs `lint-baseline.json` ([D-007](Decisions#d-007-lint-ratchet-instead-of-a-red-or-silenced-lint)); vendored shadcn/ui files excluded ([D-010](Decisions#d-010-vendored-shadcnui-code-is-not-linted)) | `npm run lint:gate` | ✅ | ✅ |
 | Full lint report (existing debt, non-blocking) | `npm run lint` | | ✅ |
 | Responsive audit at 375 / 768 / 1024 / 1440px | `npm run audit:responsive -- --strict` | | ✅ |
