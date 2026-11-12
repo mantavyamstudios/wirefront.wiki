@@ -10,9 +10,10 @@ By [Mantavyam Studios](https://mantavyam.com) · Licensed [AGPL-3.0](https://git
 |---|---|
 | Screens in the showcase | 200 across 23 categories |
 | Screens that are **ready to wire** | 0 / 200 |
-| Current phase | [Phase 0: Foundation](Roadmap#phase-0-foundation) |
+| Current phase | [Phase 1: Kit swap](Roadmap#phase-1-kit-swap-coss-ui--shadcnui-base-ui) (Phase 0 done) |
 | UI kit | coss ui, moving to shadcn/ui (Base UI) |
-| Registry | Generated, not yet installable everywhere (see [Baseline Audit](Baseline-Audit)) |
+| Quality gates | Pre-push hook and CI: typecheck, licence headers, lint gate, 252 tests, build, strict responsive audit ([details](Roadmap#quality-gates)) |
+| Registry | All 200 items pass the install-integrity test; Next.js `"use client"` and the cross-framework install job are still open ([Phase 2](Roadmap#phase-2-a-registry-that-installs)) |
 
 ## Pages
 

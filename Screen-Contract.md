@@ -2,6 +2,8 @@
 
 Every screen that is **ready to wire** follows this contract. Draft status: it is locked after the [Phase 4 pilot](Roadmap#phase-4-pilot-3-screens).
 
+> **Source of truth:** [`SCREEN-CONTRACT.md`](https://github.com/mantavyamstudios/wirefront/blob/main/SCREEN-CONTRACT.md) in the repository. This page mirrors it; changes go through a pull request there.
+
 ## Folder layout
 
 ```

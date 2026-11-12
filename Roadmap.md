@@ -6,9 +6,9 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 
 | Phase | Goal | Status |
 |---|---|---|
-| [0. Foundation](#phase-0-foundation) | Licence, CLA, naming, CI, contract spec | 🚧 |
+| [0. Foundation](#phase-0-foundation) | Licence, CLA, naming, CI, contract spec | ✅ |
 | [1. Kit swap](#phase-1-kit-swap-coss-ui--shadcnui-base-ui) | Replace coss ui with shadcn/ui (Base UI) | ⏳ |
-| [2. Registry that installs](#phase-2-a-registry-that-installs) | Every item installs into Next.js, TanStack Start and Vite | ⏳ |
+| [2. Registry that installs](#phase-2-a-registry-that-installs) | Every item installs into Next.js, TanStack Start and Vite | 🚧 |
 | [3. Contract infrastructure](#phase-3-contract-infrastructure) | Provider, shared types, form, list and mutation patterns | ⏳ |
 | [4. Pilot](#phase-4-pilot-3-screens) | 3 screens that lock the pattern | ⏳ |
 | [5. Core SaaS set](#phase-5-core-saas-set-32-screens) | 32 screens a SaaS needs on day one | ⏳ |
@@ -24,12 +24,12 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 - [x] Keep Wirefront AGPL-3.0 ([Decisions](Decisions#d-001-wirefront-stays-agpl-30)) · [#2](https://github.com/mantavyamstudios/wirefront/issues/2)
 - [x] Contributor License Agreement + CLA check on pull requests ([Decisions](Decisions#d-003-cla-for-contributors)) · [#3](https://github.com/mantavyamstudios/wirefront/issues/3)
 - [x] Publish this roadmap to the GitHub Wiki · [#4](https://github.com/mantavyamstudios/wirefront/issues/4)
-- [ ] SPDX licence header in every source file, and in every file the registry installs · [#5](https://github.com/mantavyamstudios/wirefront/issues/5)
-- [ ] Rename packages: `scratchpad` → `wirefront`, `@orbit/www` → `@wirefront/www`, `@orbit/ui` → `@wirefront/ui` · [#6](https://github.com/mantavyamstudios/wirefront/issues/6)
-- [ ] Linter (Biome or ESLint + jsx-a11y) with a `lint` script · [#7](https://github.com/mantavyamstudios/wirefront/issues/7)
-- [ ] GitHub Actions CI: typecheck, lint, build, responsive audit · [#8](https://github.com/mantavyamstudios/wirefront/issues/8)
-- [ ] `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue and PR templates · [#9](https://github.com/mantavyamstudios/wirefront/issues/9)
-- [ ] Write the [Screen Contract](Screen-Contract) into the repo as the source of truth · [#10](https://github.com/mantavyamstudios/wirefront/issues/10)
+- [x] SPDX licence header in every source file, and in every file the registry installs · [#5](https://github.com/mantavyamstudios/wirefront/issues/5)
+- [x] Rename packages: `scratchpad` → `wirefront`, `@orbit/www` → `@wirefront/www`, `@orbit/ui` → `@wirefront/ui` · [#6](https://github.com/mantavyamstudios/wirefront/issues/6)
+- [x] Linter (Biome or ESLint + jsx-a11y) with a `lint` script · [#7](https://github.com/mantavyamstudios/wirefront/issues/7)
+- [x] GitHub Actions CI: typecheck, lint, build, responsive audit · [#8](https://github.com/mantavyamstudios/wirefront/issues/8)
+- [x] `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, issue and PR templates · [#9](https://github.com/mantavyamstudios/wirefront/issues/9)
+- [x] Write the [Screen Contract](Screen-Contract) into the repo as the source of truth · [#10](https://github.com/mantavyamstudios/wirefront/issues/10)
 - [x] Decide the form library: Base UI `Form` for everything ([Decisions](Decisions#d-006-base-ui-for-everything-including-forms)) · [#11](https://github.com/mantavyamstudios/wirefront/issues/11)
 
 ## Phase 1: Kit swap (coss ui → shadcn/ui Base UI)
@@ -46,8 +46,9 @@ Done before the screen refactor, so the 200 screen files are only rewritten once
 ## Phase 2: A registry that installs
 
 - [ ] `"use client"` on every interactive item (0 of 130 stateful screens have it today, so Next.js App Router installs fail) · [#18](https://github.com/mantavyamstudios/wirefront/issues/18)
-- [ ] Ship `chart.tsx` with the 7 chart items and list `recharts` as a dependency · [#19](https://github.com/mantavyamstudios/wirefront/issues/19)
-- [ ] Ship or replace the PNG figures used by 5 empty-state screens · [#20](https://github.com/mantavyamstudios/wirefront/issues/20)
+- [x] Ship `chart.tsx` with the 7 chart items and list `recharts` as a dependency · [#19](https://github.com/mantavyamstudios/wirefront/issues/19)
+- [x] Ship or replace the PNG figures used by 5 screens (`auth/login`, `auth/onboarding`, `auth/check-email`, `auth/waitlist`, `empty-states/inbox-zero`) · [#20](https://github.com/mantavyamstudios/wirefront/issues/20)
+- [x] Inline `@wirefront/ui/hooks/*` and declare `prism-react-renderer` (found by the registry test) · [#86](https://github.com/mantavyamstudios/wirefront/issues/86)
 - [ ] Stop shipping `_devl-frame.tsx` (showcase-only, it changes the consumer's `<html>`) · [#21](https://github.com/mantavyamstudios/wirefront/issues/21)
 - [ ] Root `registry.json` index, validated with `shadcn registry validate` · [#22](https://github.com/mantavyamstudios/wirefront/issues/22)
 - [ ] `registryDependencies` point at shadcn names, Wirefront-only primitives point at `@wirefront/*` · [#23](https://github.com/mantavyamstudios/wirefront/issues/23)
@@ -137,3 +138,19 @@ Category by category, one PR each. A screen shows a **Ready to wire** badge in t
 - [ ] Versioning with changesets, a changelog and migration notes · [#83](https://github.com/mantavyamstudios/wirefront/issues/83)
 - [ ] Submit `@wirefront` to the [shadcn registry directory](Distribution#shadcn-registry-directory) · [#84](https://github.com/mantavyamstudios/wirefront/issues/84)
 - [ ] Optional: `create-wirefront-app` starter wired to one reference backend · [#85](https://github.com/mantavyamstudios/wirefront/issues/85)
+
+---
+
+## Quality gates
+
+What runs, and where. A red gate is fixed at the cause, never silenced.
+
+| Check | Command | Pre-push hook | CI |
+|---|---|---|---|
+| Types (all workspaces and tests) | `npm run typecheck` | ✅ | ✅ |
+| Licence headers | `npm run spdx:check` | ✅ | ✅ |
+| Tests: catalogue, navigation, server render of all 200 screens, registry installability, licence headers, lint gate | `npm test` | ✅ | ✅ |
+| Production build | `npm run build` | | ✅ |
+| Lint gate: no new lint problems vs `lint-baseline.json` ([D-007](Decisions#d-007-lint-ratchet-instead-of-a-red-or-silenced-lint)) | `npm run lint:gate` | ✅ | ✅ |
+| Full lint report (existing debt, non-blocking) | `npm run lint` | | ✅ |
+| Responsive audit at 375 / 768 / 1024 / 1440px | `npm run audit:responsive -- --strict` | | ✅ |

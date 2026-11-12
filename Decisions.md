@@ -66,3 +66,19 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** forms use Base UI's own `Form` and `Field`; no React Hook Form or other form library. Base UI is the only primitive layer across Wirefront.
 - **Why:** Base UI is stable and is the default base for new shadcn projects, so builders already have it. Its `Form` covers the contract natively: `onFormSubmit` hands over the values as an object, and the `errors` prop takes server-side field errors (cleared as soon as the user edits that field). No extra dependency ships with any screen.
 - **Effect:** the form pattern is: validate the values with the screen's zod schema in `onFormSubmit`, call the builder's Promise callback, and pass any returned field errors to `<Form errors>`. Field-level async checks (for example "username taken") use `Field.Root validate` with `validationMode` and `validationDebounceTime`.
+
+## D-007: Lint ratchet instead of a red or silenced lint
+
+*2026-11-12* · [#7](https://github.com/mantavyamstudios/wirefront/issues/7)
+
+- **Decision:** Biome runs with its recommended rules and nothing disabled. `lint-baseline.json` records the existing errors and warnings per file and rule (606 in 163 files at the start); the pre-push hook and CI fail on any increase, and fixed problems are locked in with `npm run lint:baseline`.
+- **Why:** fixing all 606 first would block every other task, and much of the code is rewritten in the Phase 1 kit swap anyway; leaving CI red or disabling rules would hide new problems. A per-file baseline was chosen over Biome's `--changed` mode because the licence-header commit touched every file.
+- **Effect:** debt only goes down; the full report still runs on every CI build. Phase 6 drives it to zero.
+
+## D-008: Screens take images as props
+
+*2026-11-12* · [#20](https://github.com/mantavyamstudios/wirefront/issues/20)
+
+- **Decision:** a screen never bundles an image. It takes the image as a prop (`illustration: string`); the showcase passes Wirefront's demo image from a sibling `<screen>.showcase.tsx` that the registry doesn't ship.
+- **Why:** shadcn registry items can't carry binary files, and builders want their own artwork anyway.
+- **Effect:** the 5 photo-based screens install cleanly. `<screen>.showcase.tsx` is the first step towards the contract's `demo.tsx`.
