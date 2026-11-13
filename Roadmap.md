@@ -113,7 +113,7 @@ Category by category, one PR each. A screen shows a **Ready to wire** badge in t
 - [ ] **Auth & Onboarding (10):** convert the remaining auth screens, including the split, glass and inset variants · [#60](https://github.com/mantavyamstudios/wirefront/issues/60)
 - [ ] **Dashboards (10):** convert the remaining dashboard screens · [#61](https://github.com/mantavyamstudios/wirefront/issues/61)
 - [ ] **Tables (5):** convert the remaining table screens · [#62](https://github.com/mantavyamstudios/wirefront/issues/62)
-- [ ] **Filters (4):** convert the filter screens · [#63](https://github.com/mantavyamstudios/wirefront/issues/63)
+- [x] **Filters (4):** convert the filter screens · [#63](https://github.com/mantavyamstudios/wirefront/issues/63)
 - [x] **Empty states (9):** convert the remaining empty-state screens · [#64](https://github.com/mantavyamstudios/wirefront/issues/64)
 - [ ] **Settings (13):** convert the remaining settings screens · [#65](https://github.com/mantavyamstudios/wirefront/issues/65)
 - [ ] **Cards (10):** convert the card screens · [#66](https://github.com/mantavyamstudios/wirefront/issues/66)
