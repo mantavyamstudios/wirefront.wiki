@@ -202,3 +202,11 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** `packages/ui/src/components/ui/<shadcn primitive>.tsx` is a verbatim copy of what `shadcn add` installs (base-nova), apart from our licence header, relative import paths and one unused `React` import our stricter typecheck rejects. Accessibility, motion and RTL fixes go in the screens (call-site classes and props) or in Wirefront helpers under `packages/ui/src/wirefront/`, which ship with the screens (e.g. `ScrollRegion`, `calendarLabels`, `ScreenBoundary`).
 - **Why:** registry items declare primitives as shadcn dependencies, so builders get upstream files, not ours. Fixes made inside our copies (tab contrast, calendar day names, slider names, scroll-area orientation, skeleton motion, logical properties) only changed the showcase; the install test caught two that no longer typechecked. The copies had also drifted from upstream before (e.g. Card's `font-heading`).
 - **Effect:** the install test fails when an installed primitive differs from ours. Builders on RTL get shadcn's primitives as shadcn ships them (some use physical classes, e.g. TableHead's `text-left`); the screens themselves use logical properties.
+
+## D-020: Status tokens plus an 8-colour category palette
+
+*2026-11-13* · Phase 6
+
+- **Decision:** screens colour with theme tokens only. Status meaning uses success / warning / info / destructive. Everything categorical (labels, avatars, calendars, chart series) uses `category-1..8`, each with `-strong` (a fill that carries white text) and `-foreground` (text on tints), with light and dark values. White and black stay allowed.
+- **Why:** 2,685 raw palette classes made screens impossible to theme; five chart tokens weren't enough distinct hues for avatars and labels (maintainer's choice).
+- **Effect:** the tokens ship through registry cssVars; a catalogue test bans raw palette classes in shipped screens (CSS variable definitions excepted).
