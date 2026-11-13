@@ -107,14 +107,14 @@ The screens a SaaS needs on day one. Progress per category is on [Screen Status]
 
 Category by category, one PR each. A screen shows a **Ready to wire** badge in the showcase once it passes the [definition of done](Screen-Contract#definition-of-done); unconverted screens show **Preview**. Counts are the screens left in each category after the core set.
 
-- [ ] **Ready to wire / Preview** badge on every screen in the showcase and the index · [#57](https://github.com/mantavyamstudios/wirefront/issues/57)
+- [x] **Ready to wire / Preview** badge on every screen in the showcase and the index · [#57](https://github.com/mantavyamstudios/wirefront/issues/57)
 - [ ] **Layouts (12):** convert the remaining layout screens · [#58](https://github.com/mantavyamstudios/wirefront/issues/58)
-- [ ] **Forms (3):** convert the remaining form screens · [#59](https://github.com/mantavyamstudios/wirefront/issues/59)
+- [x] **Forms (3):** convert the remaining form screens · [#59](https://github.com/mantavyamstudios/wirefront/issues/59)
 - [ ] **Auth & Onboarding (10):** convert the remaining auth screens, including the split, glass and inset variants · [#60](https://github.com/mantavyamstudios/wirefront/issues/60)
 - [ ] **Dashboards (10):** convert the remaining dashboard screens · [#61](https://github.com/mantavyamstudios/wirefront/issues/61)
 - [ ] **Tables (5):** convert the remaining table screens · [#62](https://github.com/mantavyamstudios/wirefront/issues/62)
 - [ ] **Filters (4):** convert the filter screens · [#63](https://github.com/mantavyamstudios/wirefront/issues/63)
-- [ ] **Empty states (9):** convert the remaining empty-state screens · [#64](https://github.com/mantavyamstudios/wirefront/issues/64)
+- [x] **Empty states (9):** convert the remaining empty-state screens · [#64](https://github.com/mantavyamstudios/wirefront/issues/64)
 - [ ] **Settings (13):** convert the remaining settings screens · [#65](https://github.com/mantavyamstudios/wirefront/issues/65)
 - [ ] **Cards (10):** convert the card screens · [#66](https://github.com/mantavyamstudios/wirefront/issues/66)
 - [ ] **Modals (7):** convert the remaining modal screens · [#67](https://github.com/mantavyamstudios/wirefront/issues/67)
