@@ -194,3 +194,11 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** contract rule 7 now covers clock reads anywhere in a screen, not only during render: `useWirefront().now` or `useFormat`, never `Date.now()` / `new Date()`. Ids and toast keys created in the browser come from a counter.
 - **Why:** 13 screens read the wall clock in effects and handlers (and used it for ids), so a pinned `now` in tests and previews had no effect, and two ids made in the same millisecond collided. Render-time `Math.random` is already caught by the browser check's hydration test.
 - **Effect:** a catalogue test fails on any clock read in a shipped screen (multi-line code samples on screen are ignored). `Math.random` stays allowed in timers and handlers.
+
+## D-019: shadcn primitives in packages/ui are upstream copies; fixes live in screens and Wirefront helpers
+
+*2026-11-13* · Phase 6
+
+- **Decision:** `packages/ui/src/components/ui/<shadcn primitive>.tsx` is a verbatim copy of what `shadcn add` installs (base-nova), apart from our licence header, relative import paths and one unused `React` import our stricter typecheck rejects. Accessibility, motion and RTL fixes go in the screens (call-site classes and props) or in Wirefront helpers under `packages/ui/src/wirefront/`, which ship with the screens (e.g. `ScrollRegion`, `calendarLabels`, `ScreenBoundary`).
+- **Why:** registry items declare primitives as shadcn dependencies, so builders get upstream files, not ours. Fixes made inside our copies (tab contrast, calendar day names, slider names, scroll-area orientation, skeleton motion, logical properties) only changed the showcase; the install test caught two that no longer typechecked. The copies had also drifted from upstream before (e.g. Card's `font-heading`).
+- **Effect:** the install test fails when an installed primitive differs from ours. Builders on RTL get shadcn's primitives as shadcn ships them (some use physical classes, e.g. TableHead's `text-left`); the screens themselves use logical properties.

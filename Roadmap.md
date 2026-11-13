@@ -95,7 +95,7 @@ The screens a SaaS needs on day one. Progress per category is on [Screen Status]
 ## Phase 6: Hardening (all screens)
 
 - [ ] Replace raw colour classes with semantic tokens (2,209 in 138 files), enforced by a lint rule · [#49](https://github.com/mantavyamstudios/wirefront/issues/49)
-- [ ] Logical properties for RTL (129 files use `ml-`/`pr-`/`left-`) · [#50](https://github.com/mantavyamstudios/wirefront/issues/50)
+- [x] Logical properties for RTL (129 files use `ml-`/`pr-`/`left-`) · [#50](https://github.com/mantavyamstudios/wirefront/issues/50)
 - [ ] All user-facing strings through the messages object (633+ hard-coded text nodes) · [#51](https://github.com/mantavyamstudios/wirefront/issues/51)
 - [x] Accessibility: axe in CI, `aria-label` on every icon button, tap targets ≥ 24px (44px on touch), no `href="#"`, correct `autoComplete` / `inputMode` · [#52](https://github.com/mantavyamstudios/wirefront/issues/52)
 - [x] Deterministic render: no `Math.random` / `new Date()` during render (15 files) · [#53](https://github.com/mantavyamstudios/wirefront/issues/53)
