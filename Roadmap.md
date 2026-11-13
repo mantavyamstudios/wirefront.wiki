@@ -12,8 +12,8 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 | [3. Contract infrastructure](#phase-3-contract-infrastructure) | Provider, shared types, form, list and mutation patterns | ✅ |
 | [4. Pilot](#phase-4-pilot-3-screens) | 3 screens that lock the pattern | ✅ |
 | [5. Core SaaS set](#phase-5-core-saas-set-32-screens) | 32 screens a SaaS needs on day one | ✅ |
-| [6. Hardening](#phase-6-hardening-all-screens) | Tokens, a11y, i18n, RTL, tests, across all screens | 🚧 |
-| [7. Remaining screens](#phase-7-remaining-screens) | Everything else, category by category | ⏳ |
+| [6. Hardening](#phase-6-hardening-all-screens) | Tokens, a11y, i18n, RTL, tests, across all screens | ✅ |
+| [7. Remaining screens](#phase-7-remaining-screens) | Everything else, category by category | 🚧 |
 | [8. Launch](#phase-8-launch) | Hosted site, docs, shadcn registry directory | ⏳ |
 
 ---
@@ -96,7 +96,7 @@ The screens a SaaS needs on day one. Progress per category is on [Screen Status]
 
 - [x] Replace raw colour classes with semantic tokens (2,209 in 138 files), enforced by a lint rule · [#49](https://github.com/mantavyamstudios/wirefront/issues/49)
 - [x] Logical properties for RTL (129 files use `ml-`/`pr-`/`left-`) · [#50](https://github.com/mantavyamstudios/wirefront/issues/50)
-- [ ] All user-facing strings through the messages object (633+ hard-coded text nodes) · [#51](https://github.com/mantavyamstudios/wirefront/issues/51)
+- [x] All user-facing strings through the messages object (633+ hard-coded text nodes) · [#51](https://github.com/mantavyamstudios/wirefront/issues/51)
 - [x] Accessibility: axe in CI, `aria-label` on every icon button, tap targets ≥ 24px (44px on touch), no `href="#"`, correct `autoComplete` / `inputMode` · [#52](https://github.com/mantavyamstudios/wirefront/issues/52)
 - [x] Deterministic render: no `Math.random` / `new Date()` during render (15 files) · [#53](https://github.com/mantavyamstudios/wirefront/issues/53)
 - [x] Error boundary per screen · [#54](https://github.com/mantavyamstudios/wirefront/issues/54)
