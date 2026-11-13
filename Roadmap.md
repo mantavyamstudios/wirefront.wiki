@@ -101,7 +101,7 @@ The screens a SaaS needs on day one. Progress per category is on [Screen Status]
 - [x] Deterministic render: no `Math.random` / `new Date()` during render (15 files) · [#53](https://github.com/mantavyamstudios/wirefront/issues/53)
 - [x] Error boundary per screen · [#54](https://github.com/mantavyamstudios/wirefront/issues/54)
 - [x] `prefers-reduced-motion` respected everywhere · [#55](https://github.com/mantavyamstudios/wirefront/issues/55)
-- [ ] Tests: contract unit tests, visual regression, per-screen bundle budget · [#56](https://github.com/mantavyamstudios/wirefront/issues/56)
+- [x] Tests: contract unit tests, visual regression, per-screen bundle budget · [#56](https://github.com/mantavyamstudios/wirefront/issues/56)
 
 ## Phase 7: Remaining screens
 
