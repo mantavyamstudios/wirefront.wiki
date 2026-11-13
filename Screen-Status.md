@@ -13,7 +13,7 @@ Progress towards **ready to wire**, per category. A screen counts once it meets 
 | Empty states | 10 | 10 | 1 |
 | Settings | 20 | 7 | 7 |
 | Cards | 10 | 0 | 0 |
-| Modals | 10 | 3 | 3 |
+| Modals | 10 | 10 | 3 |
 | Charts | 9 | 0 | 0 |
 | Timelines | 12 | 0 | 0 |
 | Calendars | 10 | 0 | 0 |
@@ -27,6 +27,6 @@ Progress towards **ready to wire**, per category. A screen counts once it meets 
 | Apps | 7 | 0 | 0 |
 | Personal | 3 | 0 | 0 |
 | Commerce | 2 | 0 | 0 |
-| **Total** | **200** | **53** | **32** |
+| **Total** | **200** | **60** | **32** |
 
 The core-set column counts the Phase 5 screens, which include the 3 pilot screens.
