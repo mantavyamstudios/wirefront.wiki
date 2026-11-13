@@ -11,8 +11,8 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 | [2. Registry that installs](#phase-2-a-registry-that-installs) | Every item installs into Next.js, TanStack Start and Vite | ✅ |
 | [3. Contract infrastructure](#phase-3-contract-infrastructure) | Provider, shared types, form, list and mutation patterns | ✅ |
 | [4. Pilot](#phase-4-pilot-3-screens) | 3 screens that lock the pattern | ✅ |
-| [5. Core SaaS set](#phase-5-core-saas-set-32-screens) | 32 screens a SaaS needs on day one | 🚧 |
-| [6. Hardening](#phase-6-hardening-all-screens) | Tokens, a11y, i18n, RTL, tests, across all screens | ⏳ |
+| [5. Core SaaS set](#phase-5-core-saas-set-32-screens) | 32 screens a SaaS needs on day one | ✅ |
+| [6. Hardening](#phase-6-hardening-all-screens) | Tokens, a11y, i18n, RTL, tests, across all screens | 🚧 |
 | [7. Remaining screens](#phase-7-remaining-screens) | Everything else, category by category | ⏳ |
 | [8. Launch](#phase-8-launch) | Hosted site, docs, shadcn registry directory | ⏳ |
 
@@ -80,17 +80,17 @@ Each covers one pattern. The contract is locked after review of these three.
 
 The screens a SaaS needs on day one. Progress per category is on [Screen Status](Screen-Status).
 
-- [ ] **App shell:** split the shell out as its own item; screens render content only (`layouts/app-shell`, `layouts/inset-shell`, `layouts/split-shell`) · [#39](https://github.com/mantavyamstudios/wirefront/issues/39)
-- [ ] **Auth (8):** `sign-in`, `sign-up`, `forgot-password`, `reset-password`, `verify-email`, `otp-verify`, `two-factor`, `magic-link-sent` · [#40](https://github.com/mantavyamstudios/wirefront/issues/40)
-- [ ] **Onboarding (2):** `auth/first-run`, `forms/invite-teammates` · [#41](https://github.com/mantavyamstudios/wirefront/issues/41)
-- [ ] **Settings (6):** `profile-settings`, `security-settings`, `notification-settings`, `team-roles`, `settings-and-plans`, `developer-settings` · [#42](https://github.com/mantavyamstudios/wirefront/issues/42)
-- [ ] **Billing & pricing (2):** `settings/billing`, `pricing/three-tier` · [#43](https://github.com/mantavyamstudios/wirefront/issues/43)
-- [ ] **Tables (5):** `members` (pilot), `admin-users`, `invoices`, `api-keys`, `audit-log` · [#44](https://github.com/mantavyamstudios/wirefront/issues/44)
-- [ ] **Dashboards (2):** `metrics-overview` (pilot), `usage` · [#45](https://github.com/mantavyamstudios/wirefront/issues/45)
-- [ ] **Modals (3):** `confirm-delete`, `command-palette`, `create-workspace` · [#46](https://github.com/mantavyamstudios/wirefront/issues/46)
-- [ ] **Empty states (1):** `no-results` as the shared empty-state pattern · [#47](https://github.com/mantavyamstudios/wirefront/issues/47)
-- [ ] Rename screen exports from `*ShowcasePage` to the screen's component name · [#88](https://github.com/mantavyamstudios/wirefront/issues/88)
-- [ ] Pick a winner for each of the 21 overlapping devl.dev/Wirefront pairs; retire or relabel the other · [#48](https://github.com/mantavyamstudios/wirefront/issues/48)
+- [x] **App shell:** split the shell out as its own item; screens render content only (`layouts/app-shell`, `layouts/inset-shell`, `layouts/split-shell`) · [#39](https://github.com/mantavyamstudios/wirefront/issues/39)
+- [x] **Auth (8):** `sign-in`, `sign-up`, `forgot-password`, `reset-password`, `verify-email`, `otp-verify`, `two-factor`, `magic-link-sent` · [#40](https://github.com/mantavyamstudios/wirefront/issues/40)
+- [x] **Onboarding (2):** `auth/first-run`, `forms/invite-teammates` · [#41](https://github.com/mantavyamstudios/wirefront/issues/41)
+- [x] **Settings (6):** `profile-settings`, `security-settings`, `notification-settings`, `team-roles`, `settings-and-plans`, `developer-settings` · [#42](https://github.com/mantavyamstudios/wirefront/issues/42)
+- [x] **Billing & pricing (2):** `settings/billing`, `pricing/three-tier` · [#43](https://github.com/mantavyamstudios/wirefront/issues/43)
+- [x] **Tables (5):** `members` (pilot), `admin-users`, `invoices`, `api-keys`, `audit-log` · [#44](https://github.com/mantavyamstudios/wirefront/issues/44)
+- [x] **Dashboards (2):** `metrics-overview` (pilot), `usage` · [#45](https://github.com/mantavyamstudios/wirefront/issues/45)
+- [x] **Modals (3):** `confirm-delete`, `command-palette`, `create-workspace` · [#46](https://github.com/mantavyamstudios/wirefront/issues/46)
+- [x] **Empty states (1):** `no-results` as the shared empty-state pattern · [#47](https://github.com/mantavyamstudios/wirefront/issues/47)
+- [x] Rename screen exports from `*ShowcasePage` to the screen's component name · [#88](https://github.com/mantavyamstudios/wirefront/issues/88)
+- [x] Keep both of each of the 21 overlapping devl.dev/Wirefront pairs under distinct titles ([D-016](Decisions#d-016-overlapping-devldev-and-wirefront-screens-are-both-kept)) · [#48](https://github.com/mantavyamstudios/wirefront/issues/48)
 
 ## Phase 6: Hardening (all screens)
 

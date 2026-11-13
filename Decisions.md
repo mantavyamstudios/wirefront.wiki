@@ -143,3 +143,46 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** lock the [Screen Contract](Screen-Contract) after the Phase 4 pilot (`auth/sign-in`, `tables/members`, `dashboards/metrics-overview`).
 - **Why:** the three pilots cover the patterns the rest of the catalogue needs (forms, server-driven lists with mutations, read-only data). Converting them added five rules: unwired means hidden, raw values in and formatted out, confirmed destructive actions with rolled-back optimistic updates, server-safe schemas, and lists that report every change.
 - **Effect:** every Phase 5+ screen is converted to this contract. Changes go through a pull request to `SCREEN-CONTRACT.md` with a decision here. The contract test checks fixtures against each operation's response schema, and the browser check fails a ready-to-wire screen with any axe violation in any declared state.
+
+## D-016: Overlapping devl.dev and Wirefront screens are both kept
+
+*2026-11-13*
+
+- **Decision:** keep both screens of every overlapping pair, under titles that say how they differ. Slugs, URLs and registry item names don't change.
+- **Why:** the pairs serve different needs (a rich interactive flow next to a compact layout), so builders get the choice.
+- **Effect:** the pairs and their titles:
+
+| devl.dev | Wirefront |
+|---|---|
+| `auth/sign-in`: Minimal sign-in | `auth/login`: Split login |
+| `auth/sign-up`: Minimal sign-up | `auth/centered-signup`: Centered signup |
+| `auth/first-run`: AI workspace setup | `auth/onboarding`: Setup with progress dots |
+| `calendars/calendar-week`: Drag-and-drop week | `calendars/week`: Week schedule |
+| `dashboards/revenue-overview`: Revenue Story | `dashboards/revenue`: MRR overview |
+| `dashboards/status-console`: Status Console | `dashboards/services`: Service health |
+| `dev-tools/issue-tracker`: Keyboard issue tracker | `tables/issues`: Faceted issues table |
+| `dev-tools/docs-site`: Docs Site | `layouts/docs-tree`: Docs tree |
+| `apps/mail`: Mail | `layouts/inbox-rail`: Inbox rail |
+| `layouts/inset-shell`: Inset Shell | `layouts/app-shell`: App shell |
+| `layouts/split-shell`: Split Shell | `layouts/three-pane`: Three-pane |
+| `layouts/hairline-shell`: Hairline Shell | `layouts/workspace-rail`: Workspace rail |
+| `settings/appearance-settings`: Appearance with live preview | `settings/appearance`: Appearance options |
+| `settings/connectors`: Connector directory | `settings/integrations`: Integrations grid |
+| `settings/developer-settings`: API Keys & Webhooks | `settings/webhooks`: Webhooks |
+| `settings/notification-settings`: Notification channels | `forms/notifications`: Notification matrix |
+| `settings/profile-settings`: Profile editor | `settings/profile`: Account profile |
+| `settings/security-settings`: Security checklist | `settings/security`: Security overview |
+| `settings/team-roles`: Members & Roles | `settings/permissions`: Permission matrix |
+| `settings/settings-and-plans`: Settings & Plans | `settings/billing`: Billing |
+| `tables/admin-users`: Admin Users | `tables/members`: Team members |
+
+`auth/forgot-password` and `auth/reset-password` no longer overlap: reset-password is now the "choose a new password" step. `profile/social-profile` is titled Social profile next to `profile/hero`.
+
+
+## D-017: The split shell's resize handle keeps the ARIA window-splitter pattern
+
+*2026-11-13* · Phase 5
+
+- **Decision:** the work-panel handle in `layouts/split-shell` stays a focusable `role="separator"` with `aria-valuenow/min/max` and arrow-key resizing. Biome's `useSemanticElements` is ignored on that one element, with its reason.
+- **Why:** the rule suggests `<hr>`, which can't take focus or keyboard input; a `<button>` would lose the current width for screen readers. The WAI-ARIA window splitter pattern is the accessible choice.
+- **Effect:** approved by the maintainer as a targeted exception; the rule stays on everywhere else.
