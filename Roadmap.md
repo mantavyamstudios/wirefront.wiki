@@ -99,8 +99,8 @@ The screens a SaaS needs on day one. Progress per category is on [Screen Status]
 - [ ] All user-facing strings through the messages object (633+ hard-coded text nodes) · [#51](https://github.com/mantavyamstudios/wirefront/issues/51)
 - [x] Accessibility: axe in CI, `aria-label` on every icon button, tap targets ≥ 24px (44px on touch), no `href="#"`, correct `autoComplete` / `inputMode` · [#52](https://github.com/mantavyamstudios/wirefront/issues/52)
 - [x] Deterministic render: no `Math.random` / `new Date()` during render (15 files) · [#53](https://github.com/mantavyamstudios/wirefront/issues/53)
-- [ ] Error boundary per screen · [#54](https://github.com/mantavyamstudios/wirefront/issues/54)
-- [ ] `prefers-reduced-motion` respected everywhere · [#55](https://github.com/mantavyamstudios/wirefront/issues/55)
+- [x] Error boundary per screen · [#54](https://github.com/mantavyamstudios/wirefront/issues/54)
+- [x] `prefers-reduced-motion` respected everywhere · [#55](https://github.com/mantavyamstudios/wirefront/issues/55)
 - [ ] Tests: contract unit tests, visual regression, per-screen bundle budget · [#56](https://github.com/mantavyamstudios/wirefront/issues/56)
 
 ## Phase 7: Remaining screens
