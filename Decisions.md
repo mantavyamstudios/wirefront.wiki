@@ -186,3 +186,11 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** the work-panel handle in `layouts/split-shell` stays a focusable `role="separator"` with `aria-valuenow/min/max` and arrow-key resizing. Biome's `useSemanticElements` is ignored on that one element, with its reason.
 - **Why:** the rule suggests `<hr>`, which can't take focus or keyboard input; a `<button>` would lose the current width for screen readers. The WAI-ARIA window splitter pattern is the accessible choice.
 - **Effect:** approved by the maintainer as a targeted exception; the rule stays on everywhere else.
+
+## D-018: Screens read the clock only through the provider
+
+*2026-11-13* · Phase 6
+
+- **Decision:** contract rule 7 now covers clock reads anywhere in a screen, not only during render: `useWirefront().now` or `useFormat`, never `Date.now()` / `new Date()`. Ids and toast keys created in the browser come from a counter.
+- **Why:** 13 screens read the wall clock in effects and handlers (and used it for ids), so a pinned `now` in tests and previews had no effect, and two ids made in the same millisecond collided. Render-time `Math.random` is already caught by the browser check's hydration test.
+- **Effect:** a catalogue test fails on any clock read in a shipped screen (multi-line code samples on screen are ignored). `Math.random` stays allowed in timers and handlers.
