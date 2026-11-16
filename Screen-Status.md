@@ -7,7 +7,7 @@ Progress towards **ready to wire**, per category. A screen counts once it meets 
 | Layouts | 15 | 15 | 3 |
 | Forms | 4 | 4 | 1 |
 | Auth & Onboarding | 19 | 19 | 9 |
-| Dashboards | 12 | 2 | 2 |
+| Dashboards | 12 | 12 | 2 |
 | Tables | 10 | 10 | 5 |
 | Filters | 4 | 4 | 0 |
 | Empty states | 10 | 10 | 1 |
@@ -27,6 +27,6 @@ Progress towards **ready to wire**, per category. A screen counts once it meets 
 | Apps | 7 | 0 | 0 |
 | Personal | 3 | 0 | 0 |
 | Commerce | 2 | 0 | 0 |
-| **Total** | **200** | **97** | **32** |
+| **Total** | **200** | **107** | **32** |
 
 The core-set column counts the Phase 5 screens, which include the 3 pilot screens.
