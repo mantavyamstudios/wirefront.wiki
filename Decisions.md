@@ -135,6 +135,7 @@ Each decision records what was decided, why, and what it changes. Newest at the 
 - **Decision:** `Action` is `(input) => Promise<ActionResult | void>`: a builder can pass a plain `async (x) => { await api(x) }`, return `ok()`/`fail()` on some paths, or throw. Biome's `noConfusingVoidType` is ignored on exactly the two lines that need `void` (the `Action` type and `optimistic`), each with its reason.
 - **Why:** void-free alternatives reject real builder code; the tests showed TypeScript's contextual typing breaks every union without `void`. Requiring `return ok()` everywhere would add friction to every wiring.
 - **Effect:** approved by the maintainer as a targeted exception; the rule stays on everywhere else.
+- **Update, 2026-11-16 (Phase 7):** `layouts/split-resizable` needs the same splitter. With the maintainer's approval the pattern moved into one shipped helper, `PaneResizer` (`packages/ui/src/wirefront/pane-resizer.tsx`), used by both screens. The repo still has exactly one ignore for this rule, on that helper. Home and End now follow the WAI-ARIA pattern (smallest and largest size of the controlled pane), arrows and drags follow the reading direction, Enter and double-click reset.
 
 ## D-015: Screen Contract locked (v1)
 
