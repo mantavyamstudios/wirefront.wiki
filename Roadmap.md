@@ -110,7 +110,7 @@ Category by category, one PR each. A screen shows a **Ready to wire** badge in t
 - [x] **Ready to wire / Preview** badge on every screen in the showcase and the index · [#57](https://github.com/mantavyamstudios/wirefront/issues/57)
 - [x] **Layouts (12):** convert the remaining layout screens · [#58](https://github.com/mantavyamstudios/wirefront/issues/58)
 - [x] **Forms (3):** convert the remaining form screens · [#59](https://github.com/mantavyamstudios/wirefront/issues/59)
-- [ ] **Auth & Onboarding (10):** convert the remaining auth screens, including the split, glass and inset variants · [#60](https://github.com/mantavyamstudios/wirefront/issues/60)
+- [x] **Auth & Onboarding (10):** convert the remaining auth screens, including the split, glass and inset variants · [#60](https://github.com/mantavyamstudios/wirefront/issues/60)
 - [ ] **Dashboards (10):** convert the remaining dashboard screens · [#61](https://github.com/mantavyamstudios/wirefront/issues/61)
 - [x] **Tables (5):** convert the remaining table screens · [#62](https://github.com/mantavyamstudios/wirefront/issues/62)
 - [x] **Filters (4):** convert the filter screens · [#63](https://github.com/mantavyamstudios/wirefront/issues/63)
