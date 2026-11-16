@@ -19,7 +19,7 @@ Progress towards **ready to wire**, per category. A screen counts once it meets 
 | Calendars | 10 | 0 | 0 |
 | Profile | 11 | 0 | 0 |
 | Toasts & banners | 6 | 0 | 0 |
-| Pricing | 6 | 1 | 1 |
+| Pricing | 6 | 6 | 1 |
 | Tours & coachmarks | 6 | 0 | 0 |
 | Threads & comments | 6 | 0 | 0 |
 | AI & Agents | 5 | 0 | 0 |
@@ -27,6 +27,6 @@ Progress towards **ready to wire**, per category. A screen counts once it meets 
 | Apps | 7 | 0 | 0 |
 | Personal | 3 | 0 | 0 |
 | Commerce | 2 | 0 | 0 |
-| **Total** | **200** | **70** | **32** |
+| **Total** | **200** | **75** | **32** |
 
 The core-set column counts the Phase 5 screens, which include the 3 pilot screens.

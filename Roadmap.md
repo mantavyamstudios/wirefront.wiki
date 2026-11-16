@@ -123,7 +123,7 @@ Category by category, one PR each. A screen shows a **Ready to wire** badge in t
 - [ ] **Calendars (10):** convert the calendar screens · [#70](https://github.com/mantavyamstudios/wirefront/issues/70)
 - [ ] **Profile (11):** convert the profile screens · [#71](https://github.com/mantavyamstudios/wirefront/issues/71)
 - [ ] **Toasts & banners (6):** convert the toast and banner screens · [#72](https://github.com/mantavyamstudios/wirefront/issues/72)
-- [ ] **Pricing (5):** convert the remaining pricing screens · [#73](https://github.com/mantavyamstudios/wirefront/issues/73)
+- [x] **Pricing (5):** convert the remaining pricing screens · [#73](https://github.com/mantavyamstudios/wirefront/issues/73)
 - [ ] **Tours & coachmarks (6):** convert the tour screens · [#74](https://github.com/mantavyamstudios/wirefront/issues/74)
 - [ ] **Threads & comments (6):** convert the thread screens · [#75](https://github.com/mantavyamstudios/wirefront/issues/75)
 - [ ] **AI & Agents (5):** convert the AI screens · [#76](https://github.com/mantavyamstudios/wirefront/issues/76)
