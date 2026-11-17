@@ -115,7 +115,7 @@ Category by category, one PR each. A screen shows a **Ready to wire** badge in t
 - [x] **Tables (5):** convert the remaining table screens · [#62](https://github.com/mantavyamstudios/wirefront/issues/62)
 - [x] **Filters (4):** convert the filter screens · [#63](https://github.com/mantavyamstudios/wirefront/issues/63)
 - [x] **Empty states (9):** convert the remaining empty-state screens · [#64](https://github.com/mantavyamstudios/wirefront/issues/64)
-- [ ] **Settings (13):** convert the remaining settings screens · [#65](https://github.com/mantavyamstudios/wirefront/issues/65)
+- [x] **Settings (13):** convert the remaining settings screens · [#65](https://github.com/mantavyamstudios/wirefront/issues/65)
 - [x] **Cards (10):** convert the card screens · [#66](https://github.com/mantavyamstudios/wirefront/issues/66)
 - [x] **Modals (7):** convert the remaining modal screens · [#67](https://github.com/mantavyamstudios/wirefront/issues/67)
 - [ ] **Charts (9):** convert the chart screens · [#68](https://github.com/mantavyamstudios/wirefront/issues/68)
