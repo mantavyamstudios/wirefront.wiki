@@ -129,7 +129,7 @@ Category by category, one PR each. A screen shows a **Ready to wire** badge in t
 - [x] **AI & Agents (5):** convert the AI screens · [#76](https://github.com/mantavyamstudios/wirefront/issues/76)
 - [x] **Dev tools (3):** convert the dev-tools screens · [#77](https://github.com/mantavyamstudios/wirefront/issues/77)
 - [x] **Apps (7):** convert the app screens · [#78](https://github.com/mantavyamstudios/wirefront/issues/78)
-- [ ] **Personal (3):** convert the personal screens · [#79](https://github.com/mantavyamstudios/wirefront/issues/79)
+- [x] **Personal (3):** convert the personal screens · [#79](https://github.com/mantavyamstudios/wirefront/issues/79)
 - [ ] **Commerce (2):** convert the commerce screens · [#80](https://github.com/mantavyamstudios/wirefront/issues/80)
 
 ## Phase 8: Launch
