@@ -2,7 +2,7 @@
 
 **Production-ready UI screens, ready to wire.** Wirefront ships fully built, backend-agnostic SaaS screens. A builder installs a screen with the shadcn CLI, passes it data and callbacks from their own stack (REST, tRPC, server actions, Supabase, anything), and spends their time on the backend, not the UI.
 
-By [Mantavyam Studios](https://mantavyam.com) · Licensed [AGPL-3.0](https://github.com/mantavyamstudios/wirefront/blob/main/LICENSE)
+By [Mantavyam Studios](https://mantavyam.in) · Licensed [AGPL-3.0](https://github.com/mantavyamstudios/wirefront/blob/main/LICENSE)
 
 ## Where we are
 
