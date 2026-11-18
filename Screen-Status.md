@@ -24,9 +24,9 @@ Progress towards **ready to wire**, per category. A screen counts once it meets 
 | Threads & comments | 6 | 6 | 0 |
 | AI & Agents | 5 | 5 | 0 |
 | Dev tools | 3 | 3 | 0 |
-| Apps | 7 | 0 | 0 |
+| Apps | 7 | 7 | 0 |
 | Personal | 3 | 0 | 0 |
 | Commerce | 2 | 0 | 0 |
-| **Total** | **200** | **188** | **32** |
+| **Total** | **200** | **195** | **32** |
 
 The core-set column counts the Phase 5 screens, which include the 3 pilot screens.
