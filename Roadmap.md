@@ -15,6 +15,7 @@ Legend: ✅ done · 🚧 in progress · ⏳ not started · 🔒 blocked on a dec
 | [6. Hardening](#phase-6-hardening-all-screens) | Tokens, a11y, i18n, RTL, tests, across all screens | ✅ |
 | [7. Remaining screens](#phase-7-remaining-screens) | Everything else, category by category | 🚧 |
 | [8. Launch](#phase-8-launch) | Hosted site, docs, shadcn registry directory | ⏳ |
+| [9. Shell overhaul](#phase-9-shell-overhaul) | Wirefront in the Sora UI site shell, one persistent preview iframe | In progress |
 
 ---
 
@@ -140,6 +141,24 @@ Category by category, one PR each. A screen shows a **Ready to wire** badge in t
 - [ ] Point screens at `@wirefront/*` for Wirefront's own components once the namespace resolves (shadcn names done in Phase 2; standalone items already published) · [#23](https://github.com/mantavyamstudios/wirefront/issues/23)
 - [ ] Submit `@wirefront` to the [shadcn registry directory](Distribution#shadcn-registry-directory) · [#84](https://github.com/mantavyamstudios/wirefront/issues/84)
 - [ ] Optional: `create-wirefront-app` starter wired to one reference backend · [#85](https://github.com/mantavyamstudios/wirefront/issues/85)
+
+
+## Phase 9: Shell overhaul
+
+Wirefront moves into the Sora UI site shell used by the Enterprise UI Playground: `apps/www` (Next.js static export + Fumadocs) shows every screen from the preview runtime (`apps/runtime`) in one persistent iframe, driven by `@wirefront/bridge` messages. Tracked on the [Wirefront Shell Overhaul project](https://github.com/orgs/mantavyamstudios/projects/3); one pull request, [#101](https://github.com/mantavyamstudios/wirefront/pull/101).
+
+- [x] Preview-only runtime (`/preview/<kind>/<screen>`, `/demo`) and the message bridge · [#89](https://github.com/mantavyamstudios/wirefront/issues/89)
+- [x] Licence audit (Wirefront is MIT; shell notices in NOTICE.md) · [#90](https://github.com/mantavyamstudios/wirefront/issues/90)
+- [x] The playground's site imported as it is, then adapted · [#91](https://github.com/mantavyamstudios/wirefront/issues/91)
+- [x] Sora UI's documentation toolkit, fed by Wirefront's registry · [#92](https://github.com/mantavyamstudios/wirefront/issues/92)
+- [x] Screens manifest and one MDX page per screen · [#93](https://github.com/mantavyamstudios/wirefront/issues/93)
+- [x] Gallery, sidebar and command palette list the screens · [#94](https://github.com/mantavyamstudios/wirefront/issues/94)
+- [ ] Screen page: persistent iframe, devices and source are done; state, palette and RTL toolbar controls wait for approval · [#95](https://github.com/mantavyamstudios/wirefront/issues/95)
+- [x] Every page personalised for Wirefront (pricing copy is a placeholder) · [#96](https://github.com/mantavyamstudios/wirefront/issues/96)
+- [x] Addresses `/{group}/{kind}/{screen}`, no `/c/`, no redirects · [#97](https://github.com/mantavyamstudios/wirefront/issues/97)
+- [ ] One static build and deploy (`apps/www/out`), CI for the site · [#98](https://github.com/mantavyamstudios/wirefront/issues/98)
+- [ ] README, wiki and pull request · [#99](https://github.com/mantavyamstudios/wirefront/issues/99)
+- [x] Six groups: Shells, Accounts, Data, Activity, Interaction, Products · [#100](https://github.com/mantavyamstudios/wirefront/issues/100)
 
 ---
 
